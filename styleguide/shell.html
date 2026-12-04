@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atliq UI: style guide</title>
+  <meta name="description" content="Living style guide of the Atliq UI design system: tokens, components, motion and a full example screen.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <script src="../dist/css/theme.js"></script>
+  <link rel="stylesheet" href="../dist/css/atliq-ui.css">
+  <link rel="stylesheet" href="styleguide.css">
+</head>
+<body class="au-body">
+  <a class="au-skip" href="#sg-main">Skip to content</a>
+
+  <header class="au-topbar">
+    <div class="au-topbar__inner">
+      <a class="au-topbar__brand" href="#/overview" aria-label="Atliq AI style guide, home">
+        <span class="au-mark" aria-hidden="true"></span>
+        <span class="au-topbar__wordmark">Atliq AI</span>
+        <span class="au-topbar__product">Style guide</span>
+      </a>
+      <nav class="au-topbar__nav" aria-label="Sections">
+        <a class="au-topbar__link" href="#/overview"><span>Overview</span></a>
+        <a class="au-topbar__link" href="#/tokens"><span>Tokens</span></a>
+        <a class="au-topbar__link" href="#/buttons"><span>Components</span></a>
+        <a class="au-topbar__link" href="#/motion"><span>Motion</span></a>
+        <a class="au-topbar__link" href="example.html"><span>Example</span></a>
+      </nav>
+      <div class="au-topbar__actions">
+        <button type="button" class="au-topbar__cmd" data-sg-open-palette aria-label="Open command palette">
+          <span class="au-hide-sm">Jump to</span><kbd class="au-kbd">Ctrl K</kbd>
+        </button>
+        <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+  <div class="au-sidelabel" aria-hidden="true">Atliq AI &middot; Style guide &middot; v1.0.0</div>
+
+  <div class="sg-layout au-container">
+    <aside class="sg-side" aria-label="Style guide index">
+      <details class="sg-index" id="sg-index" open>
+        <summary class="sg-index__summary"><span>Index</span></summary>
+        <nav class="sg-index__nav" id="sg-nav" aria-label="Components"></nav>
+      </details>
+    </aside>
+
+    <main id="sg-main" class="sg-main" tabindex="-1">
+<!--PAGES-->
+    </main>
+  </div>
+
+  <footer class="au-footer">
+    <div class="au-container au-footer__inner">
+      <span>Atliq UI 1.0.0 &middot; black and white, on purpose</span>
+      <span>Fonts: Instrument Serif, Space Mono, Inter (SIL OFL 1.1)</span>
+    </div>
+  </footer>
+
+  <div class="au-modal" id="sg-shortcuts" data-sg-live hidden>
+    <div class="au-modal__dialog au-modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="sg-sc-title">
+      <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Keyboard</span><h2 class="au-modal__title" id="sg-sc-title">Shortcuts</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+      <div class="au-modal__body">
+        <div class="au-shortcuts__row"><span>Command palette</span><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span></div>
+        <div class="au-shortcuts__row"><span>Show this sheet</span><kbd class="au-kbd">?</kbd></div>
+        <div class="au-shortcuts__row"><span>Toggle theme</span><kbd class="au-kbd">T</kbd></div>
+        <div class="au-shortcuts__row"><span>Close overlay</span><kbd class="au-kbd">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+  <div id="sg-toasts" class="au-toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <script src="../dist/css/halftone.js"></script>
+  <script src="sg-behaviors.js"></script>
+  <script src="styleguide.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* Feedback: banner, empty state, skeleton, progress, timeline. */
+
+/* ---------- Banner / inline alert ---------- */
+.au-banner {
+  --au-focus: var(--au-inverse-fg);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border: 1px solid var(--au-inverse-bg);
+  font-size: var(--au-fs-dense);
+  line-height: 1.5;
+}
+.au-banner::before {
+  content: "";
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-block-start: 3px;
+  background: currentColor;
+  clip-path: var(--au-g-exclam);
+}
+.au-banner__body { flex: 1 1 auto; min-width: 0; }
+.au-banner__title { font-weight: 600; display: block; }
+.au-banner__text { color: var(--au-inverse-fg-2); }
+.au-banner__title + .au-banner__text { margin-block-start: 2px; }
+.au-banner__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 8px; font-family: var(--au-font-mono); font-size: var(--au-fs-mono); }
+.au-banner a,
+.au-banner .au-action { color: inherit; }
+.au-banner__close {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: -3px -6px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+.au-banner__close::before { content: ""; inline-size: 10px; block-size: 10px; background: currentColor; clip-path: var(--au-g-cross); }
+.au-banner__close:hover { opacity: 1; }
+/* Bordered variants for non-urgent messages. */
+.au-banner--note,
+.au-banner--success {
+  --au-focus: var(--au-fg);
+  background: var(--au-surface);
+  color: var(--au-fg);
+  border-color: var(--au-line-strong);
+}
+.au-banner--note::before { clip-path: var(--au-g-info); }
+.au-banner--success::before { clip-path: var(--au-g-check); }
+.au-banner--note .au-banner__text,
+.au-banner--success .au-banner__text { color: var(--au-fg-2); }
+/* Hatched inverse for the most severe state. */
+.au-banner--hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 7px, var(--au-hatch-inverse) 7px 8px);
+}
+
+/* ---------- Empty state ---------- */
+.au-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-block-size: 280px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-surface);
+  overflow: hidden;
+}
+.au-empty__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+  min-width: 0;
+}
+.au-empty__eyebrow {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  letter-spacing: var(--au-ls-label);
+  text-transform: uppercase;
+  color: var(--au-fg-3);
+}
+.au-empty__title {
+  margin: 0;
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--au-fs-28);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.au-empty__desc { max-width: 44ch; color: var(--au-fg-2); font-size: var(--au-fs-body); text-wrap: pretty; }
+.au-empty__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.au-empty__art {
+  position: relative;
+  min-block-size: 180px;
+  border-inline-start: 1px solid var(--au-line);
+  background: var(--au-bg);
+}
+.au-empty__art > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.au-empty__suggestions { grid-column: 1 / -1; border-top: 1px solid var(--au-line); }
+.au-empty--compact { min-block-size: 0; grid-template-columns: minmax(0, 1fr); }
+.au-empty--compact .au-empty__art { display: none; }
+.au-empty--center .au-empty__body { align-items: center; text-align: center; }
+@media (max-width: 720px) {
+  .au-empty { grid-template-columns: minmax(0, 1fr); }
+  .au-empty__art { order: -1; min-block-size: 120px; border-inline-start: 0; border-block-end: 1px solid var(--au-line); }
+  .au-empty__body { padding: 24px 16px; }
+}
+
+/* ---------- Skeleton (hatch) ---------- */
+.au-skeleton {
+  display: block;
+  min-block-size: 12px;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(135deg, var(--au-hatch) 0 1px, transparent 1px 6px);
+  border: 1px solid var(--au-line);
+  animation: au-hatch-drift 1.6s linear infinite;
+}
+@keyframes au-hatch-drift { to { background-position: 8.49px 0; } }
+.au-skeleton--text { block-size: 1em; margin-block: 0.25em; }
+.au-skeleton--title { block-size: 28px; inline-size: 40%; }
+.au-skeleton--block { block-size: 120px; }
+.au-skeleton--row { block-size: var(--au-row-h); }
+.au-skeleton--w-25 { inline-size: 25%; }
+.au-skeleton--w-50 { inline-size: 50%; }
+.au-skeleton--w-75 { inline-size: 75%; }
+.au-skeleton-stack { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Progress (hatch fill) ---------- */
+.au-progress { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.au-progress__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  letter-spacing: var(--au-ls-label);
+  text-transform: uppercase;
+  color: var(--au-fg-3);
+}
+.au-progress__track {
+  position: relative;
+  block-size: 10px;
+  border: 1px solid var(--au-control);
+  background: transparent;
+  overflow: hidden;
+}
+.au-progress__bar {
+  block-size: 100%;
+  inline-size: var(--au-progress, 0%);
+  background: repeating-linear-gradient(135deg, var(--au-fg) 0 2px, transparent 2px 5px);
+  transition: inline-size var(--au-dur-slow) var(--au-ease);
+}
+.au-progress--active .au-progress__bar { animation: au-hatch-flow 0.9s linear infinite; }
+@keyframes au-hatch-flow { to { background-position: 7.07px 0; } }
+.au-progress--solid .au-progress__bar { background: var(--au-fg); }
+.au-progress--indeterminate .au-progress__bar {
+  inline-size: 32%;
+  animation: au-indeterminate 1.4s var(--au-ease) infinite, au-hatch-flow 0.9s linear infinite;
+}
+@keyframes au-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(320%); } }
+.au-progress--sm .au-progress__track { block-size: 6px; }
+.au-progress--done .au-progress__bar { background: var(--au-fg); }
+
+/* ---------- Timeline (vertical, for run events) ---------- */
+.au-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.au-timeline__item {
+  position: relative;
+  padding: 0 0 24px 32px;
+  min-width: 0;
+}
+.au-timeline__item::before {
+  content: "";
+  position: absolute;
+  inset-block: 14px 0;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background: var(--au-line-strong);
+}
+.au-timeline__item:last-child { padding-block-end: 0; }
+.au-timeline__item:last-child::before { content: none; }
+.au-timeline__marker {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 0;
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1px solid var(--au-control);
+  background: var(--au-bg);
+}
+.au-timeline__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.au-timeline__time {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--au-fg-3);
+}
+.au-timeline__title { font-size: var(--au-fs-dense); font-weight: 600; overflow-wrap: anywhere; }
+.au-timeline__body { margin-block-start: 4px; font-size: var(--au-fs-dense); color: var(--au-fg-2); overflow-wrap: anywhere; }
+.au-timeline__meta { margin-block-start: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.au-timeline__item.is-done .au-timeline__marker,
+.au-timeline__item--succeeded .au-timeline__marker { background: var(--au-inverse-bg); border-color: var(--au-inverse-bg); }
+.au-timeline__item.is-active .au-timeline__marker,
+.au-timeline__item--running .au-timeline__marker {
+  background: var(--au-inverse-bg);
+  border-color: var(--au-inverse-bg);
+  outline: 1px solid var(--au-fg);
+  outline-offset: 2px;
+  animation: au-marker-pulse 1.8s ease-in-out infinite;
+}
+.au-timeline__item--waiting .au-timeline__marker { background: linear-gradient(90deg, var(--au-inverse-bg) 50%, var(--au-bg) 50%); }
+.au-timeline__item--failed .au-timeline__marker {
+  background: var(--au-inverse-bg) repeating-linear-gradient(135deg, transparent 0 2px, var(--au-hatch-inverse) 2px 3px);
+  border-color: var(--au-inverse-bg);
+}
+.au-timeline__item--cancelled .au-timeline__marker { border-style: dashed; }
+.au-timeline__item--queued .au-timeline__marker { background: var(--au-bg); }
+.au-timeline__detail { margin-block-start: 8px; }
+.au-timeline--compact .au-timeline__item { padding-block-end: 14px; }

@@ -1,0 +1,94 @@
+<section class="sg-page" data-page="console" data-title="Console parts" data-num="12" data-lead="Node cards, file tree, dropzone, editor frame">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">12 &mdash; Components</span>
+    <h1 class="sg-page__title">Console parts</h1>
+    <p class="sg-page__lead">Pieces for workflow editors and file-heavy consoles. Node types are told apart by glyph and border style, never by colour.</p>
+  </header>
+
+  <div class="sg-block" id="node-card" data-title="Node card">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Node card</h2></div>
+    <p class="sg-block__desc">Six types: <strong>llm</strong> (solid border, spark glyph), <strong>agent</strong> (double border, diamond), <strong>tool</strong> (dashed border), <strong>branch</strong> (dotted border, fork), <strong>approval</strong> (thick border with an inverse header, boxed check) and <strong>end</strong> (inverse fill). Handles are square slots on the edge; selection is a 2px outline and an executing node pulses (still, but outlined, under reduced motion).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="The six node types">
+        <div class="sg-demo__stage sg-demo__stage--grid" style="grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:32px 28px;padding:36px 32px">
+          <div class="au-node au-node--llm"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span><span class="au-badge au-badge--sm au-badge--succeeded au-node__status">Done</span></div><div class="au-node__body"><span class="au-node__title">Classify request</span><span class="au-node__sub">northwind-small</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--agent"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-agent" aria-hidden="true"></span><span class="au-node__type">Agent</span><span class="au-badge au-badge--sm au-badge--queued au-node__status">Queued</span></div><div class="au-node__body"><span class="au-node__title">Order specialist</span><span class="au-node__sub">3 tools &middot; max 6 steps</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--tool"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-tool" aria-hidden="true"></span><span class="au-node__type">Tool</span></div><div class="au-node__body"><span class="au-node__title">lookup_order</span><span class="au-node__sub">GET /v1/orders/{id}</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--branch"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-branch" aria-hidden="true"></span><span class="au-node__type">Branch</span></div><div class="au-node__body"><span class="au-node__title">Refund over 50?</span><span class="au-node__sub">order.total &gt; 50</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--approval is-selected"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-approval" aria-hidden="true"></span><span class="au-node__type">Approval</span><span class="au-badge au-badge--sm au-badge--waiting au-node__status">Waiting</span></div><div class="au-node__body"><span class="au-node__title">Manager sign-off</span><span class="au-node__sub">Selected node</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--end"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-end" aria-hidden="true"></span><span class="au-node__type">End</span></div><div class="au-node__body"><span class="au-node__title">Send reply</span><span class="au-node__sub">Final output</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span></div></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Executing and error">
+        <div class="sg-demo__stage sg-demo__stage--row" style="gap:40px;padding:40px 32px">
+          <div class="au-node au-node--llm is-executing"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span><span class="au-badge au-badge--sm au-badge--running au-node__status">Running</span></div><div class="au-node__body"><span class="au-node__title">Draft reply</span><span class="au-node__sub">Pulsing outline</span></div></div>
+          <div class="au-node au-node--tool is-error"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-tool" aria-hidden="true"></span><span class="au-node__type">Tool</span><span class="au-badge au-badge--sm au-badge--failed au-node__status">Failed</span></div><div class="au-node__body"><span class="au-node__title">send_email</span><span class="au-node__sub">Timed out after 10 s</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="file-tree" data-title="File tree">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">File tree</h2></div>
+    <p class="sg-block__desc">Nested, expandable and keyboard navigable: <kbd class="au-kbd">&uarr;</kbd><kbd class="au-kbd">&darr;</kbd> move, <kbd class="au-kbd">&rarr;</kbd> expands or enters, <kbd class="au-kbd">&larr;</kbd> collapses or goes to the parent, <kbd class="au-kbd">Home</kbd> and <kbd class="au-kbd">End</kbd> jump.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Project files">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <ul class="au-tree sg-w-sm" role="tree" aria-label="Project files">
+            <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0" style="--au-level:0"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">order_status</span></div>
+              <ul role="group">
+                <li role="treeitem" aria-selected="true" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">agent.yaml</span><span class="au-tree__meta">1.2 KB</span></div></li>
+                <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">tools</span></div>
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">lookup_order.json</span><span class="au-tree__meta">0.6 KB</span></div></li>
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">send_email.json</span><span class="au-tree__meta">0.9 KB</span></div></li>
+                  </ul></li>
+                <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">prompts</span></div><ul role="group" hidden>
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">system.md</span></div></li></ul></li>
+              </ul></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:0"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">README.md</span></div></li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="dropzone" data-title="Dropzone">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Dropzone</h2></div>
+    <p class="sg-block__desc">Drag and drop plus a button, with size and extension validation and per-file progress. Drag a file over it to see the hatch.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Dropzone with files">
+        <div class="sg-demo__stage">
+          <div class="sg-w-md">
+            <div class="au-dropzone" tabindex="-1"><span class="au-dropzone__title">Drop files here</span><span class="au-dropzone__hint">PDF, Markdown or text, up to 20 MB each</span><label class="au-btn au-btn--secondary au-mt-2" style="cursor:pointer">Choose files<input type="file" multiple class="au-sr-only"></label></div>
+            <ul class="au-dropzone__list">
+              <li class="au-file"><span class="au-file__name">returns-policy-2026.pdf</span><span class="au-file__size">2.4 MB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove returns-policy-2026.pdf"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button><div class="au-progress au-progress--sm au-progress--active au-file__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="Uploading returns-policy-2026.pdf" style="--au-progress:64%"><div class="au-progress__track"><div class="au-progress__bar"></div></div></div></li>
+              <li class="au-file"><span class="au-file__name">shipping.md</span><span class="au-file__size">18 KB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove shipping.md"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></li>
+              <li class="au-file"><span class="au-file__name">catalog.xlsx</span><span class="au-file__size">1.1 MB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove catalog.xlsx"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button><div class="au-field__error au-file__error" role="alert">.xlsx files are not supported.</div></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="editor" data-title="Editor frame">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Editor frame</h2></div>
+    <p class="sg-block__desc">The React <code>CodeEditor</code> mounts CodeMirror 6 inside <code>au-editor</code> with a monochrome theme in both modes, line numbers and lint markers. This static page shows the frame only.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Editor frame (static)">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-editor" style="border:0">
+            <div class="au-editor__bar"><span>workflow.yaml</span><span class="au-editor__status"><span class="au-badge au-badge--sm au-badge--succeeded">Valid</span><span>Ln 6, Col 14</span></span></div>
+            <div class="au-code au-code--lines" style="border:0;background:transparent"><pre class="au-code__pre"><code><span class="au-code__line"><span class="au-tok-key">steps</span><span class="au-tok-punct">:</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-key">id</span><span class="au-tok-punct">:</span> <span class="au-tok-str">classify</span></span>
+<span class="au-code__line">    <span class="au-tok-key">type</span><span class="au-tok-punct">:</span> <span class="au-tok-str">llm</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-key">id</span><span class="au-tok-punct">:</span> <span class="au-tok-str">lookup</span></span>
+<span class="au-code__line">    <span class="au-tok-key">type</span><span class="au-tok-punct">:</span> <span class="au-tok-str">tool</span></span>
+<span class="au-code__line is-marked">    <span class="au-tok-key">retries</span><span class="au-tok-punct">:</span> <span class="au-tok-num">3</span> <span class="au-tok-com"># marked line</span></span></code></pre></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

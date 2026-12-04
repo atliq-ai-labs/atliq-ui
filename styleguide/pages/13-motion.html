@@ -1,0 +1,60 @@
+<section class="sg-page" data-page="motion" data-title="Motion" data-num="13" data-lead="Gestures, durations, reduced motion">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">13 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Motion</h1>
+    <p class="sg-page__lead">Motion is only an answer to a gesture: 120 to 160 ms, ease-out. Arrows nudge 3px, rows lighten, panels slide. Nothing loops except a slow pulse on live status and the halftone drift, and both stop under <code>prefers-reduced-motion</code>.</p>
+  </header>
+
+  <div class="sg-block" id="tokens-motion" data-title="Durations and easing">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Durations and easing</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Motion tokens">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap au-table-wrap--flat" style="border:0"><table class="au-table au-table--dense">
+            <thead><tr><th scope="col">Token</th><th scope="col" class="au-num">Value</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td class="au-mono">--au-dur-fast</td><td class="au-num">120 ms</td><td>Tooltips, checkbox ticks, tree twisties</td></tr>
+              <tr><td class="au-mono">--au-dur</td><td class="au-num">140 ms</td><td>Hover colour, arrow nudge, menus, tabs</td></tr>
+              <tr><td class="au-mono">--au-dur-slow</td><td class="au-num">160 ms</td><td>Panels, drawers, toasts, progress width</td></tr>
+              <tr><td class="au-mono">--au-ease</td><td class="au-num au-mono">cubic-bezier(.2,.7,.2,1)</td><td>Everything (ease-out)</td></tr>
+              <tr><td class="au-mono">au-pulse</td><td class="au-num">2.2 s</td><td>Running dot (slow, opacity only)</td></tr>
+              <tr><td class="au-mono">halftone</td><td class="au-num">12 fps cap</td><td>Hero and empty-state drift; paused off screen</td></tr>
+            </tbody></table></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="gestures" data-title="Gestures">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Gestures</h2></div>
+    <p class="sg-block__desc">Hover, focus and press the examples. Turn on <em>Reduce motion</em> in your operating system to see every transition collapse to an instant change.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Answers to a gesture">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-motion-grid">
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Arrow nudge</span><div class="sg-motion-cell__demo"><button type="button" class="au-btn au-btn--primary">Hover me</button></div><span class="sg-motion-cell__note">The arrow moves 3px on hover or focus, 140 ms.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Row lightens</span><div class="sg-motion-cell__demo" style="align-items:stretch;flex-direction:column"><div class="au-list" style="inline-size:100%"><a class="au-list-row" href="#/motion"><span class="au-list-row__main"><span class="au-list-row__title">Hover this row</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a></div></div><span class="sg-motion-cell__note">Surface step plus the arrow nudge.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Panel slides</span><div class="sg-motion-cell__demo" style="flex-direction:column;align-items:stretch;gap:12px"><div class="sg-slide-demo" id="sg-slide"><div class="sg-slide-demo__panel">Panel</div></div><button type="button" class="au-btn au-btn--secondary au-btn--sm" onclick="document.getElementById('sg-slide').classList.toggle('is-open')">Toggle panel</button></div><span class="sg-motion-cell__note">160 ms ease-out; drawers and menus use the same curve.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Live status</span><div class="sg-motion-cell__demo" style="gap:12px;flex-wrap:wrap"><span class="au-badge au-badge--running">Running</span><span class="au-badge au-badge--queued">Queued</span></div><span class="sg-motion-cell__note">Only the filled dot pulses, slowly. State is also in the text.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Loading</span><div class="sg-motion-cell__demo" style="flex-direction:column;align-items:stretch;gap:12px"><button type="button" class="au-btn au-btn--primary is-loading" aria-busy="true">Publishing</button><span class="au-skeleton au-skeleton--text"></span></div><span class="sg-motion-cell__note">Hatch drifts inside the button and the skeleton; still when reduced.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Executing node</span><div class="sg-motion-cell__demo"><div class="au-node au-node--llm is-executing" style="inline-size:200px"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span></div><div class="au-node__body"><span class="au-node__title">Draft reply</span></div></div></div><span class="sg-motion-cell__note">The outline breathes; reduced motion keeps a steady outline.</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="halftone-motion" data-title="Halftone drift">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Halftone drift</h2></div>
+    <p class="sg-block__desc">Capped at 12 frames per second, paused when off screen or the tab is hidden, drawn once when reduced motion is requested. <code>data-speed="0"</code> keeps it still.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Speeds (0, 1, 3)">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="0" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 0</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="1" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 1</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="3" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 3</figcaption></figure>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

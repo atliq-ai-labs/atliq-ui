@@ -1,0 +1,90 @@
+<section class="sg-page" data-page="tokens" data-title="Tokens" data-num="01" data-lead="Colour, contrast, type, space, shape">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">01 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Tokens</h1>
+    <p class="sg-page__lead">Every value is a CSS custom property prefixed <code>--au-</code>. Dark is the default, light is <code>[data-theme="light"]</code>, and with no attribute the system setting decides. Both themes are checked against WCAG AA by a test that reads these very values.</p>
+  </header>
+
+  <div class="sg-block" id="colour" data-title="Colour">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Colour</h2></div>
+    <p class="sg-block__desc">Greys only. Hierarchy is carried by value, weight and inversion; there is no accent. Both palettes are shown here side by side because each panel is a <code>data-theme</code> island.</p>
+    <div class="sg-themes">
+      <div class="sg-theme" data-theme="dark"><div class="sg-theme__name">Dark &middot; default</div><div class="sg-swatches"></div></div>
+      <div class="sg-theme" data-theme="light"><div class="sg-theme__name">Light &middot; [data-theme="light"]</div><div class="sg-swatches"></div></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="contrast" data-title="Contrast">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Contrast</h2></div>
+    <p class="sg-block__desc">Ratios are computed in the browser from the live token values (alpha composited over the page). <code>npm test</code> runs the same maths on the source file and fails the build if any pairing drops below 4.5:1 for text or 3:1 for control borders and focus rings.</p>
+    <div class="sg-themes">
+      <div class="sg-theme" data-theme="dark"><div class="sg-theme__name">Dark</div>
+        <div class="au-table-wrap au-table-wrap--flat"><table class="au-table au-table--dense"><thead><tr><th>Pairing</th><th>Tokens</th><th class="au-num">Ratio</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="sg-theme" data-theme="light"><div class="sg-theme__name">Light</div>
+        <div class="au-table-wrap au-table-wrap--flat"><table class="au-table au-table--dense"><thead><tr><th>Pairing</th><th>Tokens</th><th class="au-num">Ratio</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="type" data-title="Type">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Type</h2></div>
+    <p class="sg-block__desc">Instrument Serif italic for titles, Space Mono for labels, buttons, nav, ids and code, Inter for body text, tables and forms. Fonts are vendored woff2 files with <code>font-display: swap</code>; nothing loads from a CDN.</p>
+    <div class="sg-scale">
+      <div class="sg-scale__row"><span class="sg-scale__meta">Hero<br>72 to 96 &middot; serif italic</span><span class="au-hero-title">Quiet systems<span class="au-title-2">last longer.</span></span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Page title<br>44 &middot; serif italic</span><span class="au-h1">Agents and their runs</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Section title<br>28 &middot; serif italic</span><span class="au-h2">Run timeline</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Heading<br>20 &middot; Inter 600</span><span class="au-h3">Retrieval settings</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Lead<br>16 &middot; Inter</span><span class="au-lead">Hybrid retrieval blends keyword and vector search, then re-ranks the best candidates.</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Body<br>14 &middot; Inter</span><span class="au-text">Body text carries paragraphs, descriptions and form copy at a comfortable 1.5 line height.</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Dense UI<br>13 &middot; Inter</span><span class="au-text-sm">Tables, menus and list rows use 13px with tabular numerals: 1,284.50 &middot; 0.912</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Mono small<br>12 &middot; Space Mono</span><span class="au-caption">run_4821 &middot; 2026-12-01 09:41:07 &middot; 1.82 s</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Label<br>11 &middot; mono caps &middot; 0.08em</span><span class="au-eyebrow">01 &mdash; Agents</span></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="space" data-title="Space and shape">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Space and shape</h2></div>
+    <p class="sg-block__desc">A 4px base. Radius is 0 everywhere (the theme dot, the mark and avatars are the only circles). Borders are 1px hairlines and there are no shadows: depth is a border or a surface step. Page width is 1280px with a 24px gutter (16px on phones) on a 12-column grid with 24px gaps.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Space scale (--au-space-1 to 9)">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-space"><b>space-1</b><span class="sg-space__bar" style="inline-size:4px"></span>4px</div>
+          <div class="sg-space"><b>space-2</b><span class="sg-space__bar" style="inline-size:8px"></span>8px</div>
+          <div class="sg-space"><b>space-3</b><span class="sg-space__bar" style="inline-size:12px"></span>12px</div>
+          <div class="sg-space"><b>space-4</b><span class="sg-space__bar" style="inline-size:16px"></span>16px</div>
+          <div class="sg-space"><b>space-5</b><span class="sg-space__bar" style="inline-size:24px"></span>24px</div>
+          <div class="sg-space"><b>space-6</b><span class="sg-space__bar" style="inline-size:32px"></span>32px</div>
+          <div class="sg-space"><b>space-7</b><span class="sg-space__bar" style="inline-size:48px"></span>48px</div>
+          <div class="sg-space"><b>space-8</b><span class="sg-space__bar" style="inline-size:72px"></span>72px</div>
+          <div class="sg-space"><b>space-9</b><span class="sg-space__bar" style="inline-size:112px"></span>112px</div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Borders and surfaces">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-border au-p-4"><span class="au-eyebrow">--au-line-strong</span><p class="au-text-sm au-mt-2">Panel and input borders, dividers that matter.</p></div>
+          <div class="au-border-t au-border-b au-p-4"><span class="au-eyebrow">--au-line</span><p class="au-text-sm au-mt-2">Hairlines between rows and sections.</p></div>
+          <div class="au-surface au-border au-p-4"><span class="au-eyebrow">--au-surface</span><p class="au-text-sm au-mt-2">Panels and inputs sit one step above the page.</p></div>
+          <div class="au-surface-2 au-p-4"><span class="au-eyebrow">--au-surface-2</span><p class="au-text-sm au-mt-2">Hover, selected rows and code.</p></div>
+          <div class="au-inverse au-p-4"><span class="au-eyebrow" style="color:var(--au-inverse-fg-2)">--au-inverse-bg</span><p class="au-text-sm au-mt-2">Primary buttons, selected tabs, tooltips, error blocks.</p></div>
+          <div class="au-hatch au-border au-p-4"><span class="au-eyebrow">--au-hatch</span><p class="au-text-sm au-mt-2">Skeletons and pending states: 8% diagonal lines.</p></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="mark" data-title="Mark and theme dot">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Mark and theme dot</h2></div>
+    <p class="sg-block__desc">The mark is a ring with a solid lower-right quarter, drawn in <code>currentColor</code> and 20px in the bar. The theme dot is a filled circle that inverts the theme.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Mark and dot">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-mark au-mark--lg" aria-hidden="true"></span>
+          <span class="au-mark" aria-hidden="true"></span>
+          <span class="au-topbar__brand"><span class="au-mark" aria-hidden="true"></span><span class="au-topbar__wordmark">Atliq AI</span><span class="au-topbar__product">AgentBuilder</span></span>
+          <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

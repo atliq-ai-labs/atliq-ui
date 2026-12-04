@@ -1,0 +1,78 @@
+<section class="sg-page" data-page="code" data-title="Code" data-num="11" data-lead="Code block, syntax classes, JSON viewer">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">11 &mdash; Components</span>
+    <h1 class="sg-page__title">Code</h1>
+    <p class="sg-page__lead">Syntax is monochrome: keys bold, strings regular, numbers underlined, comments italic. Weight and style do the work that colour usually does.</p>
+  </header>
+
+  <div class="sg-block" id="code-block" data-title="Code block">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Code block</h2></div>
+    <p class="sg-block__desc">A <code>--au-surface-2</code> box, mono 12.5px, a copy button and optional line numbers (<code>au-code--lines</code> with an <code>au-code__line</code> per line).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="YAML with line numbers">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-code au-code--lines" style="border:0">
+            <div class="au-code__bar"><span class="au-code__name">agent.yaml</span><button type="button" class="au-code__copy"><span>Copy</span></button></div>
+<pre class="au-code__pre"><code><span class="au-code__line"><span class="au-tok-com"># Order status agent</span></span>
+<span class="au-code__line"><span class="au-tok-key">name</span><span class="au-tok-punct">:</span> <span class="au-tok-str">order_status</span></span>
+<span class="au-code__line"><span class="au-tok-key">model</span><span class="au-tok-punct">:</span> <span class="au-tok-str">northwind-small</span></span>
+<span class="au-code__line"><span class="au-tok-key">temperature</span><span class="au-tok-punct">:</span> <span class="au-tok-num">0.2</span></span>
+<span class="au-code__line"><span class="au-tok-key">approval</span><span class="au-tok-punct">:</span> <span class="au-tok-bool">true</span></span>
+<span class="au-code__line"><span class="au-tok-key">tools</span><span class="au-tok-punct">:</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-str">lookup_order</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-str">send_email</span></span></code></pre>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="JSON, no bar">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-code au-code--float" style="border:0"><button type="button" class="au-code__copy"><span>Copy</span></button>
+<pre class="au-code__pre"><code><span class="au-tok-punct">{</span>
+  <span class="au-tok-key">"order_id"</span><span class="au-tok-punct">:</span> <span class="au-tok-str">"NW-20931"</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"total"</span><span class="au-tok-punct">:</span> <span class="au-tok-num">128.5</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"gift"</span><span class="au-tok-punct">:</span> <span class="au-tok-bool">false</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"note"</span><span class="au-tok-punct">:</span> <span class="au-tok-null">null</span>
+<span class="au-tok-punct">}</span></code></pre>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="syntax" data-title="Syntax classes">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Syntax classes</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Token vocabulary">
+        <div class="sg-demo__stage sg-demo__stage--row" style="font-family:var(--au-font-mono);font-size:13px">
+          <span class="au-tok-key">au-tok-key</span><span class="au-tok-str">au-tok-str</span><span class="au-tok-num">au-tok-num</span><span class="au-tok-bool">au-tok-bool</span><span class="au-tok-kw">au-tok-kw</span><span class="au-tok-fn">au-tok-fn</span><span class="au-tok-com">au-tok-com</span><span class="au-tok-punct">au-tok-punct</span><span class="au-tok-err">au-tok-err</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="json" data-title="JSON viewer">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">JSON viewer</h2></div>
+    <p class="sg-block__desc">Collapsible, monochrome. Toggles are buttons with <code>aria-expanded</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tool call payload">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="au-json">
+            <ul>
+              <li><div class="au-json__row"><button type="button" class="au-json__toggle" aria-expanded="true" aria-label="Toggle response"></button><span class="au-json__key">response</span><span class="au-tok-punct">:</span><span class="au-json__summary" hidden>{ 3 keys }</span></div>
+                <ul>
+                  <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">status</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"in_transit"</span></div></li>
+                  <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">eta_days</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-num">2</span></div></li>
+                  <li><div class="au-json__row"><button type="button" class="au-json__toggle" aria-expanded="true" aria-label="Toggle events"></button><span class="au-json__key">events</span><span class="au-tok-punct">:</span><span class="au-json__summary" hidden>[ 2 items ]</span></div>
+                    <ul>
+                      <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-tok-num">0</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"Picked up in Leeds"</span></div></li>
+                      <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-tok-num">1</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"Arrived at the depot"</span></div></li>
+                    </ul></li>
+                </ul></li>
+              <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">cached</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-bool">false</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

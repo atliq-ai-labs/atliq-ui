@@ -1,0 +1,258 @@
+/* Navigation: tabs, breadcrumb, pagination, stepper / stage strip. */
+
+/* ---------- Tabs ---------- */
+.au-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--au-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.au-tabs::-webkit-scrollbar { display: none; }
+.au-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--au-fg-3);
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--au-dur) var(--au-ease);
+}
+.au-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: transparent;
+  transition: background var(--au-dur) var(--au-ease);
+}
+.au-tab:hover { color: var(--au-fg); }
+.au-tab:hover::after { background: var(--au-line-strong); }
+.au-tab[aria-selected="true"],
+.au-tab[aria-current],
+.au-tab.is-active {
+  color: var(--au-fg);
+}
+.au-tab[aria-selected="true"]::after,
+.au-tab[aria-current]::after,
+.au-tab.is-active::after {
+  background: var(--au-fg);
+}
+.au-tab:disabled,
+.au-tab[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.au-tab:focus-visible { outline-offset: -2px; }
+.au-tab__count {
+  font-size: 10px;
+  color: var(--au-fg-3);
+  align-self: flex-start;
+  margin-block-start: 12px;
+  margin-inline-start: -2px;
+}
+.au-tabpanel { padding-block: 24px 0; }
+.au-tabpanel:focus-visible { outline-offset: 4px; }
+.au-tabs--boxed { border-bottom-color: var(--au-line-strong); gap: 0; }
+.au-tabs--boxed .au-tab { border: 1px solid transparent; border-bottom: 0; }
+.au-tabs--boxed .au-tab[aria-selected="true"] { background: var(--au-surface); border-color: var(--au-line-strong); }
+.au-tabs--boxed .au-tab[aria-selected="true"]::after { background: var(--au-surface); inset-inline: 0; }
+
+/* ---------- Breadcrumb ---------- */
+.au-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  color: var(--au-fg-3);
+}
+.au-breadcrumb li { display: inline-flex; align-items: center; min-width: 0; }
+.au-breadcrumb li + li::before {
+  content: "";
+  inline-size: 9px;
+  block-size: 11px;
+  margin-inline: 10px;
+  background: var(--au-line-strong);
+  clip-path: var(--au-g-slash);
+}
+.au-breadcrumb a {
+  color: var(--au-fg-3);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+}
+.au-breadcrumb a:hover { color: var(--au-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.au-breadcrumb [aria-current="page"] { color: var(--au-fg); }
+
+/* ---------- Pagination and load more ---------- */
+.au-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  color: var(--au-fg-3);
+}
+.au-pagination__info { margin-inline-end: auto; }
+.au-pagination__list { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
+.au-pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: var(--au-control-h-sm);
+  block-size: var(--au-control-h-sm);
+  padding: 0 10px;
+  border: 1px solid var(--au-line-strong);
+  background: transparent;
+  color: var(--au-fg);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--au-dur) var(--au-ease);
+}
+.au-pagination__list .au-pagination__btn + .au-pagination__btn,
+.au-pagination__list li + li .au-pagination__btn { margin-inline-start: -1px; }
+.au-pagination__btn:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--au-surface-2); border-color: var(--au-fg); z-index: 1; }
+.au-pagination__btn[aria-current="page"] { background: var(--au-inverse-bg); color: var(--au-inverse-fg); border-color: var(--au-inverse-bg); }
+.au-pagination__btn:disabled,
+.au-pagination__btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.au-pagination__gap { padding: 0 8px; color: var(--au-fg-3); }
+.au-loadmore {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 20px 0;
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  color: var(--au-fg-3);
+}
+.au-loadmore::before,
+.au-loadmore::after {
+  content: "";
+  flex: 1 1 0;
+  block-size: 1px;
+  background: var(--au-line);
+}
+
+/* ---------- Stepper / stage strip (horizontal) ---------- */
+.au-stepper {
+  --au-step-pad: 14px;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-surface);
+  scrollbar-width: thin;
+}
+.au-step {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 118px;
+  min-width: 0;
+}
+.au-step + .au-step { border-inline-start: 1px solid var(--au-line); }
+/* The connecting hairline runs from this stage's marker to the next one. */
+.au-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--au-step-pad) + 5px);
+  inset-inline-start: calc(var(--au-step-pad) + 10px + 8px);
+  inset-inline-end: calc(var(--au-step-pad) * -1 + 8px);
+  block-size: 1px;
+  background: var(--au-line-strong);
+  pointer-events: none;
+  z-index: 2;
+}
+.au-step.is-done:not(:last-child)::after { background: var(--au-fg); }
+.au-step__btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  inline-size: 100%;
+  min-block-size: 92px;
+  padding: var(--au-step-pad);
+  border: 0;
+  border-block-start: 2px solid transparent;
+  margin-block-start: -2px;
+  background: transparent;
+  color: var(--au-fg);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--au-dur) var(--au-ease);
+}
+.au-step__btn:hover { background: var(--au-surface-2); }
+.au-step__btn:focus-visible { outline-offset: -2px; }
+.au-step__btn[aria-selected="true"],
+.au-step__btn[aria-pressed="true"],
+.au-step__btn.is-selected {
+  background: var(--au-surface-2);
+  border-block-start-color: var(--au-inverse-bg);
+}
+.au-step__marker {
+  position: relative;
+  inline-size: 10px;
+  block-size: 10px;
+  margin-block-end: 8px;
+  border: 1px solid var(--au-control);
+  background: var(--au-surface);
+}
+.au-step__btn:hover .au-step__marker,
+.au-step__btn[aria-selected="true"] .au-step__marker { background: var(--au-surface-2); }
+.au-step__num {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  letter-spacing: var(--au-ls-label);
+  color: var(--au-fg-3);
+  line-height: 1;
+}
+.au-step__label {
+  font-size: var(--au-fs-dense);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.au-step__meta {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--au-fg-3);
+  line-height: 1.3;
+}
+.au-step.is-done .au-step__marker { background: var(--au-inverse-bg); border-color: var(--au-inverse-bg); }
+.au-step.is-active .au-step__marker { background: var(--au-inverse-bg); border-color: var(--au-inverse-bg); outline: 1px solid var(--au-fg); outline-offset: 2px; animation: au-marker-pulse 1.8s ease-in-out infinite; }
+.au-step.is-waiting .au-step__marker { background: linear-gradient(90deg, var(--au-inverse-bg) 50%, var(--au-surface) 50%); }
+.au-step.is-failed .au-step__marker { background: var(--au-inverse-bg) repeating-linear-gradient(135deg, transparent 0 2px, var(--au-hatch-inverse) 2px 3px); border-color: var(--au-inverse-bg); }
+.au-step.is-skipped .au-step__marker { border-style: dashed; }
+.au-step.is-done .au-step__label,
+.au-step.is-active .au-step__label { color: var(--au-fg); }
+.au-step.is-pending .au-step__label,
+.au-step.is-skipped .au-step__label { color: var(--au-fg-2); }
+@keyframes au-marker-pulse {
+  0%, 100% { outline-color: var(--au-fg); }
+  50% { outline-color: transparent; }
+}
+.au-stepper--static .au-step__btn { cursor: default; }
+.au-stepper--static .au-step__btn:hover { background: transparent; }
+@media (max-width: 720px) {
+  .au-step { flex: 0 0 132px; }
+}

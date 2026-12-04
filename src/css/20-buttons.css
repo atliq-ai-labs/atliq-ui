@@ -1,0 +1,202 @@
+/* Buttons: mono 12px, 36px high, square. */
+.au-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: var(--au-control-h);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--au-fg);
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--au-dur) var(--au-ease), color var(--au-dur) var(--au-ease),
+    border-color var(--au-dur) var(--au-ease);
+}
+.au-btn::after,
+.au-btn__arrow {
+  content: none;
+}
+
+/* Primary: inverse with a trailing arrow. */
+.au-btn--primary {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-btn--primary::after {
+  content: "";
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  background: currentColor;
+  clip-path: var(--au-g-arrow);
+  transition: transform var(--au-dur) var(--au-ease);
+}
+.au-btn--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--au-inverse-hover);
+  border-color: var(--au-inverse-hover);
+}
+.au-btn--primary:hover:not(:disabled):not([aria-disabled="true"])::after,
+.au-btn--arrow:hover:not(:disabled):not([aria-disabled="true"])::after {
+  transform: translateX(3px);
+}
+.au-btn--primary.au-btn--no-arrow::after { content: none; }
+/* Any variant can ask for an arrow. */
+.au-btn--arrow::after {
+  content: "";
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  background: currentColor;
+  clip-path: var(--au-g-arrow);
+  transition: transform var(--au-dur) var(--au-ease);
+}
+
+/* Secondary: hairline border. */
+.au-btn--secondary {
+  border-color: var(--au-line-strong);
+  background: transparent;
+}
+.au-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--au-fg);
+  background: var(--au-surface-2);
+}
+.au-btn--secondary[aria-pressed="true"],
+.au-btn--secondary.is-active {
+  background: var(--au-surface-2);
+  border-color: var(--au-fg);
+}
+
+/* Ghost: text, underline on hover. */
+.au-btn--ghost {
+  padding-inline: 8px;
+  color: var(--au-fg-2);
+}
+.au-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--au-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Danger: secondary with a ! glyph; the confirm step is inverted (no red). */
+.au-btn--danger {
+  border-color: var(--au-line-strong);
+  background: transparent;
+}
+.au-btn--danger::before {
+  content: "";
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  background: currentColor;
+  clip-path: var(--au-g-exclam);
+}
+.au-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--au-fg);
+  background: var(--au-surface-2);
+}
+.au-btn--danger.is-confirming,
+.au-btn--danger[data-confirming="true"] {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+  --au-focus: var(--au-fg);
+}
+
+/* Sizes. */
+.au-btn--sm {
+  min-block-size: var(--au-control-h-sm);
+  padding-inline: 12px;
+  gap: 6px;
+}
+.au-btn--lg {
+  min-block-size: var(--au-control-h-lg);
+  padding-inline: 22px;
+  font-size: 13px;
+}
+.au-btn--block {
+  display: flex;
+  inline-size: 100%;
+}
+.au-btn--icon {
+  inline-size: var(--au-control-h);
+  padding: 0;
+}
+.au-btn--icon.au-btn--sm {
+  inline-size: var(--au-control-h-sm);
+}
+.au-btn--icon::after,
+.au-btn--icon::before {
+  content: none;
+}
+.au-btn--left { justify-content: flex-start; }
+
+/* States. */
+.au-btn:disabled,
+.au-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.au-btn.is-loading,
+.au-btn[aria-busy="true"] {
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Loading: a hatch-pattern progress bar inside the button, label unchanged. */
+.au-btn.is-loading::before,
+.au-btn[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 4px;
+  clip-path: none;
+  inline-size: auto;
+  background: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 5px);
+  opacity: 0.55;
+  animation: au-hatch-slide 700ms linear infinite;
+}
+@keyframes au-hatch-slide {
+  to { background-position: 14.14px 0; }
+}
+
+/* Groups. */
+.au-btn-group {
+  display: inline-flex;
+}
+.au-btn-group > .au-btn + .au-btn {
+  margin-inline-start: -1px;
+}
+.au-btn-group > .au-btn:hover,
+.au-btn-group > .au-btn:focus-visible {
+  z-index: 1;
+}
+
+/* Text-style inline action inside copy, e.g. "Undo". */
+.au-action {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.au-action:hover { text-decoration-thickness: 2px; }

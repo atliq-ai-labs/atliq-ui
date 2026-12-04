@@ -1,0 +1,122 @@
+<section class="sg-page" data-page="navigation" data-title="Navigation" data-num="07" data-lead="Tabs, breadcrumb, pagination, stage strip, menus">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">07 &mdash; Components</span>
+    <h1 class="sg-page__title">Navigation</h1>
+    <p class="sg-page__lead">Tabs, breadcrumbs, pagination, the stage strip for pipelines and dropdown menus. Everything is reachable by keyboard with arrow keys.</p>
+  </header>
+
+  <div class="sg-block" id="tabs" data-title="Tabs">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Tabs</h2></div>
+    <p class="sg-block__desc">Mono text with a 2px bottom rule on the active tab and counts in superscript. Arrow keys move between tabs; <kbd class="au-kbd">Home</kbd> and <kbd class="au-kbd">End</kbd> jump to the ends.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tabs with counts">
+        <div class="sg-demo__stage">
+          <div class="au-tabs" role="tablist" aria-label="Agent sections">
+            <button class="au-tab" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" tabindex="0">Overview</button>
+            <button class="au-tab" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" tabindex="-1">Runs<span class="au-tab__count">128</span></button>
+            <button class="au-tab" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" tabindex="-1">Approvals<span class="au-tab__count">3</span></button>
+            <button class="au-tab" role="tab" id="tab-d" aria-selected="false" aria-controls="panel-d" tabindex="-1" disabled>Settings</button>
+          </div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" tabindex="0"><p class="au-text-sm au-secondary">Overview panel. The agent answers order questions and hands off exceptions.</p></div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" tabindex="0" hidden><p class="au-text-sm au-secondary">Runs panel. 128 runs in the last 7 days.</p></div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" tabindex="0" hidden><p class="au-text-sm au-secondary">Approvals panel. Three decisions are waiting.</p></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="breadcrumb" data-title="Breadcrumb">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Breadcrumb</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Breadcrumb">
+        <div class="sg-demo__stage">
+          <nav class="au-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#/navigation">Agents</a></li><li><a href="#/navigation">Order status agent</a></li><li><a href="#/navigation" aria-current="page">Run run_4821</a></li></ol></nav>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="pagination" data-title="Pagination and load more">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Pagination and load more</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Pagination">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <nav class="au-pagination" aria-label="Pagination">
+            <span class="au-pagination__info">Showing 21 to 40 of 128</span>
+            <button type="button" class="au-pagination__btn" aria-label="Previous page"><span class="au-ic au-ic--arrow-left" aria-hidden="true"></span></button>
+            <ul class="au-pagination__list">
+              <li><a class="au-pagination__btn" href="#/navigation">1</a></li>
+              <li><a class="au-pagination__btn" href="#/navigation" aria-current="page">2</a></li>
+              <li><a class="au-pagination__btn" href="#/navigation">3</a></li>
+              <li><span class="au-pagination__gap">&hellip;</span></li>
+              <li><a class="au-pagination__btn" href="#/navigation">7</a></li>
+            </ul>
+            <button type="button" class="au-pagination__btn" aria-label="Next page"><span class="au-ic au-ic--arrow" aria-hidden="true"></span></button>
+          </nav>
+          <div class="au-loadmore"><button type="button" class="au-btn au-btn--secondary au-btn--sm">Load more<span class="au-ic au-ic--arrow-down" aria-hidden="true"></span></button><span>20 of 128 shown</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="stepper" data-title="Stage strip (stepper)">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Stage strip</h2></div>
+    <p class="sg-block__desc">Horizontal, eight stages, selectable, joined by hairlines. Each stage is a button; state is a class (<code>is-done</code>, <code>is-active</code>, <code>is-waiting</code>, <code>is-failed</code>, <code>is-skipped</code>) and the selected stage carries <code>aria-pressed</code>. It scrolls sideways on phones.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Pipeline stages">
+        <div class="sg-demo__stage sg-demo__stage--tight">
+          <ol class="au-stepper" aria-label="Pipeline stages">
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Ingest: 12 files read, 3 skipped (unchanged)."><span class="au-step__marker"></span><span class="au-step__num">01</span><span class="au-step__label">Ingest</span><span class="au-step__meta">0.4 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Parse: 12 documents, 214 pages."><span class="au-step__marker"></span><span class="au-step__num">02</span><span class="au-step__label">Parse</span><span class="au-step__meta">1.2 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="true" data-detail="Chunk: 1,842 chunks, median 438 tokens."><span class="au-step__marker"></span><span class="au-step__num">03</span><span class="au-step__label">Chunk</span><span class="au-step__meta">0.3 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Embed: 1,842 vectors of 384 dimensions."><span class="au-step__marker"></span><span class="au-step__num">04</span><span class="au-step__label">Embed</span><span class="au-step__meta">5.8 s</span></button></li>
+            <li class="au-step is-active"><button type="button" class="au-step__btn" aria-pressed="false" aria-current="step" data-detail="Index: writing 1,842 rows, 61% done."><span class="au-step__marker"></span><span class="au-step__num">05</span><span class="au-step__label">Index</span><span class="au-step__meta">running</span></button></li>
+            <li class="au-step is-waiting"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Retrieve: waiting for the index."><span class="au-step__marker"></span><span class="au-step__num">06</span><span class="au-step__label">Retrieve</span><span class="au-step__meta">waiting</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Re-rank: not started."><span class="au-step__marker"></span><span class="au-step__num">07</span><span class="au-step__label">Re-rank</span><span class="au-step__meta">queued</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Answer: not started."><span class="au-step__marker"></span><span class="au-step__num">08</span><span class="au-step__label">Answer</span><span class="au-step__meta">queued</span></button></li>
+          </ol>
+          <p class="au-caption au-mt-3" data-sg-stage-detail aria-live="polite">Chunk: 1,842 chunks, median 438 tokens.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="menu" data-title="Dropdown menu">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Dropdown menu</h2></div>
+    <p class="sg-block__desc">A hairline box with 32px items. The active item inverts. Arrow keys move, <kbd class="au-kbd">Esc</kbd> closes and returns focus. Server-rendered pages can use a native <code>details.au-dropdown</code> with no script at all.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Menu (script) and details (no script)">
+        <div class="sg-demo__stage sg-demo__stage--row" style="min-block-size:300px;align-items:flex-start">
+          <div class="au-dropdown">
+            <button type="button" class="au-btn au-btn--secondary" aria-haspopup="menu" aria-expanded="false">Actions<span class="au-ic au-ic--chevron-down" aria-hidden="true"></span></button>
+            <div class="au-menu" role="menu" aria-label="Run actions" hidden>
+              <div class="au-menu__heading" role="presentation">Run</div>
+              <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Run duplicated."><span class="au-menu__label">Duplicate</span><span class="au-menu__shortcut">D</span></button>
+              <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Link copied."><span class="au-menu__label">Copy link</span><span class="au-menu__shortcut">L</span></button>
+              <button type="button" class="au-menu__item" role="menuitemcheckbox" aria-checked="true"><span class="au-menu__label">Pin to top</span></button>
+              <button type="button" class="au-menu__item" role="menuitem" aria-disabled="true"><span class="au-menu__label">Export (unavailable)</span></button>
+              <hr class="au-menu__sep" role="separator">
+              <button type="button" class="au-menu__item au-menu__item--danger" role="menuitem" data-sg-toast="Run deleted." data-sg-toast-kind="error"><span class="au-menu__label">Delete run</span></button>
+            </div>
+          </div>
+          <details class="au-dropdown">
+            <summary class="au-btn au-btn--secondary">Details menu<span class="au-ic au-ic--chevron-down" aria-hidden="true"></span></summary>
+            <div class="au-menu">
+              <a class="au-menu__item" href="#/navigation">Settings</a>
+              <a class="au-menu__item" href="#/navigation">Keyboard shortcuts<span class="au-menu__shortcut">?</span></a>
+              <hr class="au-menu__sep">
+              <a class="au-menu__item" href="#/navigation">Sign out</a>
+            </div>
+          </details>
+          <div class="au-dropdown">
+            <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Row actions"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+            <div class="au-menu au-menu--end" role="menu" aria-label="Row actions" hidden>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Open</span></button>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Rename</span></button>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

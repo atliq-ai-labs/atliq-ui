@@ -1,0 +1,283 @@
+/* Typography: italic serif display, mono labels, Inter body. */
+.au-hero-title,
+.au-display {
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--au-fs-hero);
+  line-height: var(--au-lh-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.au-h1 {
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, var(--au-fs-44));
+  line-height: var(--au-lh-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.au-h2 {
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--au-fs-28);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.au-h3 {
+  font-family: var(--au-font-ui);
+  font-weight: 600;
+  font-size: var(--au-fs-20);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.au-h4 {
+  font-family: var(--au-font-ui);
+  font-weight: 600;
+  font-size: var(--au-fs-16);
+  line-height: 1.3;
+}
+.au-h5 {
+  font-family: var(--au-font-ui);
+  font-weight: 600;
+  font-size: var(--au-fs-body);
+  line-height: 1.4;
+}
+/* Second line of a display title, quieter. */
+.au-fade,
+.au-title-2 {
+  color: var(--au-fg-3);
+}
+.au-title-2 {
+  display: block;
+}
+
+/* Mono caps labels. */
+.au-eyebrow,
+.au-label {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--au-ls-label);
+  text-transform: uppercase;
+  color: var(--au-fg-3);
+}
+.au-caption {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  line-height: 1.4;
+  color: var(--au-fg-3);
+}
+.au-figcaption {
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--au-fg-3);
+  padding-top: 8px;
+}
+
+.au-lead {
+  font-size: var(--au-fs-16);
+  line-height: 1.55;
+  color: var(--au-fg-2);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.au-text {
+  font-size: var(--au-fs-body);
+  line-height: var(--au-lh-text);
+}
+.au-text-sm {
+  font-size: var(--au-fs-dense);
+  line-height: 1.5;
+}
+.au-muted {
+  color: var(--au-fg-3);
+}
+.au-secondary {
+  color: var(--au-fg-2);
+}
+.au-mono {
+  font-family: var(--au-font-mono);
+}
+.au-serif {
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+.au-num,
+.au-tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+.au-upper {
+  text-transform: uppercase;
+  letter-spacing: var(--au-ls-label);
+}
+.au-nowrap {
+  white-space: nowrap;
+}
+.au-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.au-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.au-balance {
+  text-wrap: balance;
+}
+
+/* Links. */
+.au-link {
+  color: var(--au-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--au-line-strong);
+  transition: text-decoration-color var(--au-dur) var(--au-ease);
+}
+.au-link:hover {
+  text-decoration-color: var(--au-fg);
+}
+.au-link--arrow::after {
+  content: "";
+  display: inline-block;
+  inline-size: 11px;
+  block-size: 11px;
+  margin-inline-start: 6px;
+  background: currentColor;
+  clip-path: var(--au-g-arrow);
+  vertical-align: -0.08em;
+  transition: transform var(--au-dur) var(--au-ease);
+}
+.au-link--arrow:hover::after {
+  transform: translateX(3px);
+}
+.au-link--external::after {
+  content: "";
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  margin-inline-start: 4px;
+  background: currentColor;
+  clip-path: var(--au-g-arrow-up-right);
+}
+
+/* Inline code, kbd handled in au-kbd. */
+.au-inline-code,
+.au-prose code {
+  font-family: var(--au-font-mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  background: var(--au-surface-2);
+  border: 1px solid var(--au-line);
+}
+
+/* Rich text (rendered answers, descriptions). */
+.au-prose {
+  font-size: var(--au-fs-body);
+  line-height: 1.65;
+  color: var(--au-fg-2);
+  max-width: 68ch;
+  overflow-wrap: break-word;
+}
+.au-prose > * + * {
+  margin-top: 1em;
+}
+.au-prose h1,
+.au-prose h2,
+.au-prose h3 {
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--au-fg);
+  line-height: 1.15;
+  margin-top: 1.6em;
+}
+.au-prose h1 { font-size: var(--au-fs-28); }
+.au-prose h2 { font-size: 24px; }
+.au-prose h3 { font-size: 20px; }
+.au-prose strong {
+  color: var(--au-fg);
+  font-weight: 600;
+}
+.au-prose a {
+  color: var(--au-fg);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.au-prose ul,
+.au-prose ol {
+  padding-inline-start: 1.4em;
+  list-style: revert;
+}
+.au-prose li + li {
+  margin-top: 0.35em;
+}
+.au-prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--au-fg);
+  color: var(--au-fg);
+  font-family: var(--au-font-display);
+  font-style: italic;
+  font-size: 18px;
+}
+.au-prose pre {
+  font-family: var(--au-font-mono);
+  font-size: 12.5px;
+  background: var(--au-surface-2);
+  padding: 12px 16px;
+  overflow: auto;
+}
+.au-prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.au-prose hr {
+  border: 0;
+  border-top: 1px solid var(--au-line);
+}
+
+/* Citation marker and search hit (answers, retrieval results). */
+.au-cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding: 0 4px;
+  margin-inline: 1px;
+  border: 1px solid var(--au-control);
+  font: 400 10.5px / 1 var(--au-font-mono);
+  color: var(--au-fg);
+  text-decoration: none;
+  vertical-align: 0.15em;
+  background: transparent;
+  cursor: pointer;
+}
+.au-cite:hover,
+.au-cite[aria-expanded="true"],
+.au-cite.is-active {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+mark.au-hit,
+.au-hit {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  padding: 0 2px;
+}

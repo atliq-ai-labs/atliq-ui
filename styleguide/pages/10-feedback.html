@@ -1,0 +1,98 @@
+<section class="sg-page" data-page="feedback" data-title="Feedback" data-num="10" data-lead="Banner, empty state, skeleton, progress, timeline">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">10 &mdash; Components</span>
+    <h1 class="sg-page__title">Feedback</h1>
+    <p class="sg-page__lead">Respond within 100 ms. Skeletons instead of spinners where the shape is known, an inverse banner for things that need attention, and empty states that always name the next step.</p>
+  </header>
+
+  <div class="sg-block" id="banner" data-title="Banner and inline alert">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Banner and inline alert</h2></div>
+    <p class="sg-block__desc">The default banner is an inverse block with a <code>!</code>. Quieter bordered variants carry an <code>i</code> or a check.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Banners">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <div class="au-banner" role="alert"><div class="au-banner__body"><span class="au-banner__title">3 runs are waiting for your approval</span><span class="au-banner__text">The oldest has been waiting 2 hours.</span><div class="au-banner__actions"><a class="au-action" href="#/feedback">Review approvals</a></div></div><button type="button" class="au-banner__close" aria-label="Dismiss"></button></div>
+          <div class="au-banner au-banner--hatch" role="alert"><div class="au-banner__body"><span class="au-banner__title">The index is unavailable</span><span class="au-banner__text">Search is paused. Retrying in 30 s.</span></div></div>
+          <div class="au-banner au-banner--note" role="status"><div class="au-banner__body"><span class="au-banner__title">Draft saved</span><span class="au-banner__text">Publish when you are ready; nothing changes for users until then.</span></div></div>
+          <div class="au-banner au-banner--success" role="status"><div class="au-banner__body"><span class="au-banner__title">Collection indexed</span><span class="au-banner__text">1,842 chunks are searchable.</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="empty" data-title="Empty state">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Empty state</h2></div>
+    <p class="sg-block__desc">Names the next step and offers it as a button, with suggestions as list rows. The halftone replaces an illustration.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Empty state with halftone">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-empty" style="border:0">
+            <div class="au-empty__body">
+              <span class="au-empty__eyebrow">Collections</span>
+              <h2 class="au-empty__title">No collections yet</h2>
+              <p class="au-empty__desc">A collection groups the documents an assistant can search. Add your first files to start answering questions from them.</p>
+              <div class="au-empty__actions"><button type="button" class="au-btn au-btn--primary">Create a collection</button><button type="button" class="au-btn au-btn--ghost">Read the guide</button></div>
+            </div>
+            <div class="au-empty__art"><canvas data-au-halftone data-variant="field" data-cell="8" data-seed="12"></canvas></div>
+            <div class="au-empty__suggestions au-list">
+              <a class="au-list-row" href="#/feedback"><span class="au-list-row__main"><span class="au-list-row__title">Upload PDFs and Markdown</span><span class="au-list-row__desc">Drag files in or pick them from disk.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+              <a class="au-list-row" href="#/feedback"><span class="au-list-row__main"><span class="au-list-row__title">Start from a sample collection</span><span class="au-list-row__desc">Northwind Outfitters help articles, ready to query.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Compact empty state">
+        <div class="sg-demo__stage">
+          <div class="au-empty au-empty--compact"><div class="au-empty__body"><h2 class="au-empty__title" style="font-size:22px">No approvals waiting</h2><p class="au-empty__desc">New requests appear here the moment an agent asks for a decision.</p></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="skeleton" data-title="Skeleton">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Skeleton</h2></div>
+    <p class="sg-block__desc">Diagonal hatch lines at 8% opacity that drift slowly; under reduced motion they stand still.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Skeletons">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-skeleton-stack" aria-busy="true"><span class="au-skeleton au-skeleton--title"></span><span class="au-skeleton au-skeleton--text"></span><span class="au-skeleton au-skeleton--text au-skeleton--w-75"></span><span class="au-skeleton au-skeleton--text au-skeleton--w-50"></span></div>
+          <div class="au-skeleton-stack" aria-busy="true"><span class="au-skeleton au-skeleton--row"></span><span class="au-skeleton au-skeleton--row"></span><span class="au-skeleton au-skeleton--row"></span></div>
+          <span class="au-skeleton au-skeleton--block" aria-busy="true"></span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="progress" data-title="Progress">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Progress</h2></div>
+    <p class="sg-block__desc">A hatch-filled bar. Set <code>--au-progress</code> to the percentage; add <code>au-progress--active</code> to animate the hatch, or <code>--indeterminate</code> when the length is unknown.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Progress bars">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <div class="au-progress au-progress--active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Indexing" style="--au-progress:62%"><div class="au-progress__head"><span>Indexing</span><span class="au-num">62%</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+          <div class="au-progress au-progress--solid au-progress--sm" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Upload" style="--au-progress:100%"><div class="au-progress__head"><span>Upload</span><span class="au-num">100%</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+          <div class="au-progress au-progress--indeterminate" role="progressbar" aria-label="Waiting for a result"><div class="au-progress__head"><span>Waiting for a result</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="timeline" data-title="Timeline">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Timeline</h2></div>
+    <p class="sg-block__desc">A vertical list of run events with square markers whose fill, hatch or dash repeats the status vocabulary.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Run events">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <ol class="au-timeline">
+            <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07.120</span><span class="au-timeline__title">Run started</span></div><p class="au-timeline__body">Input: &ldquo;Where is order NW-20931?&rdquo;</p></li>
+            <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07.940</span><span class="au-timeline__title">Tool call: lookup_order</span></div><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--succeeded">Succeeded</span><span class="au-tag">210 ms</span></div></li>
+            <li class="au-timeline__item au-timeline__item--waiting"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:08.300</span><span class="au-timeline__title">Approval requested</span></div><p class="au-timeline__body">Refund of 42.00 needs a decision.</p><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></div></li>
+            <li class="au-timeline__item au-timeline__item--running"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:09.002</span><span class="au-timeline__title">Drafting reply</span></div><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--running">Running</span></div></li>
+            <li class="au-timeline__item au-timeline__item--failed"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:10.511</span><span class="au-timeline__title">Tool call: send_email</span></div><p class="au-timeline__body">Timed out after 10 s.</p><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--failed">Failed</span></div></li>
+            <li class="au-timeline__item au-timeline__item--queued"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">pending</span><span class="au-timeline__title">Close the ticket</span></div></li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

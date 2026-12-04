@@ -1,0 +1,66 @@
+<section class="sg-page" data-page="tables" data-title="Tables" data-num="08" data-lead="Sticky header, sortable, selected row, dense">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">08 &mdash; Components</span>
+    <h1 class="sg-page__title">Tables</h1>
+    <p class="sg-page__lead">13px, 40px rows, hairline separators and a mono caps header that sticks while the body scrolls. Numbers are right-aligned and tabular. Row actions appear on hover or focus.</p>
+  </header>
+
+  <div class="sg-block" id="table" data-title="Sortable table">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Sortable table</h2></div>
+    <p class="sg-block__desc">Headers expose <code>aria-sort</code>; the sort button draws the arrow. Click a row to select it (a 2px inverse bar appears at the left). The status line below is <code>aria-live</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Runs">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap au-table-wrap--scroll" style="--au-table-max-h:320px;border:0" data-sg-selectable>
+            <table class="au-table">
+              <thead><tr>
+                <th scope="col" class="is-narrow"><span class="au-sr-only">Select</span></th>
+                <th scope="col" aria-sort="none"><button type="button" class="au-table__sort">Run</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="au-table__sort">Agent</button></th>
+                <th scope="col">Status</th>
+                <th scope="col" class="au-num" aria-sort="descending"><button type="button" class="au-table__sort">Duration</button></th>
+                <th scope="col" class="au-num" aria-sort="none"><button type="button" class="au-table__sort">Tokens</button></th>
+                <th scope="col"><span class="au-sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4821"></td><td class="au-mono">run_4821</td><td>Order status agent</td><td><span class="au-badge au-badge--running">Running</span></td><td class="au-num" data-value="9.4">9.4 s</td><td class="au-num">4,812</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr aria-selected="true"><td><input type="checkbox" class="au-check__input" aria-label="Select run_4820" checked></td><td class="au-mono">run_4820</td><td>Returns triage</td><td><span class="au-badge au-badge--waiting">Waiting</span></td><td class="au-num" data-value="6.1">6.1 s</td><td class="au-num">3,240</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4819"></td><td class="au-mono">run_4819</td><td>Order status agent</td><td><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-value="1.8">1.8 s</td><td class="au-num">1,206</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4818"></td><td class="au-mono">run_4818</td><td>Warranty lookup</td><td><span class="au-badge au-badge--failed">Failed</span></td><td class="au-num" data-value="0.9">0.9 s</td><td class="au-num">388</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4817"></td><td class="au-mono">run_4817</td><td>Returns triage</td><td><span class="au-badge au-badge--cancelled">Cancelled</span></td><td class="au-num" data-value="2.4">2.4 s</td><td class="au-num">902</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4816"></td><td class="au-mono">run_4816</td><td>Order status agent</td><td><span class="au-badge au-badge--queued">Queued</span></td><td class="au-num" data-value="0">&mdash;</td><td class="au-num">0</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4815"></td><td class="au-mono">run_4815</td><td>Warranty lookup</td><td><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-value="3.3">3.3 s</td><td class="au-num">2,114</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="au-caption au-mt-2" data-sg-sort-status aria-live="polite">Sorted by Duration, descending</p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="table-dense" data-title="Dense and wrapping">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Dense and wrapping</h2></div>
+    <p class="sg-block__desc"><code>au-table--dense</code> drops rows to 32px. Long text cells use <code>au-wrap</code> so URLs and identifiers break instead of overflowing; the wrapper scrolls horizontally when needed.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Dense table with long text">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap" style="border:0">
+            <table class="au-table au-table--dense">
+              <caption>Retrieved passages for "return window"</caption>
+              <thead><tr><th scope="col" class="au-num">#</th><th scope="col">Source</th><th scope="col">Passage</th><th scope="col" class="au-num">Score</th></tr></thead>
+              <tbody>
+                <tr><td class="au-num">1</td><td class="au-mono au-wrap">kb/returns/policy-2026.pdf#p3</td><td class="au-wrap">Items may be returned within 30 days of delivery when unworn and in original packaging, with the order number on the label.</td><td class="au-num">0.912</td></tr>
+                <tr><td class="au-num">2</td><td class="au-mono au-wrap">kb/shipping/https://northwind.example/help/returns/prepaid-labels-and-carrier-drop-off-points</td><td class="au-wrap">Prepaid labels can be printed from the order page; any carrier point accepts the parcel.</td><td class="au-num">0.871</td></tr>
+                <tr><td class="au-num">3</td><td class="au-mono au-wrap">kb/faq/exchanges.md</td><td class="au-wrap">Footwear can be exchanged once for a different size at no cost.</td><td class="au-num">0.764</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Empty table">
+        <div class="sg-demo__stage sg-demo__stage--flush"><div class="au-table-empty">No runs match these filters. Clear the filters to see all 128 runs.</div></div>
+      </figure>
+    </div>
+  </div>
+</section>

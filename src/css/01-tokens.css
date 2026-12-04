@@ -1,0 +1,131 @@
+/* Atliq UI tokens. Dark is the default; [data-theme="light"] is light; with no attribute the system decides.
+   The contrast test (tests/contrast.test.ts) parses the three colour blocks below: keep their shape. */
+
+/* @theme dark */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --au-bg: #111110;
+  --au-surface: #1a1a19;
+  --au-surface-2: #252524;
+  --au-line: rgb(246 246 242 / 0.14);
+  --au-line-strong: rgb(246 246 242 / 0.32);
+  --au-control: rgb(246 246 242 / 0.52);
+  --au-fg: #f6f6f2;
+  --au-fg-2: #c4c4bd;
+  --au-fg-3: #8e8e87;
+  --au-inverse-bg: #f6f6f2;
+  --au-inverse-fg: #111110;
+  --au-inverse-fg-2: #3a3a38;
+  --au-inverse-hover: #dcdcd5;
+  --au-focus: #f6f6f2;
+  --au-scrim: rgb(0 0 0 / 0.6);
+  --au-hatch: rgb(246 246 242 / 0.08);
+  --au-hatch-inverse: rgb(17 17 16 / 0.26);
+}
+/* @end */
+
+/* @theme light */
+[data-theme="light"] {
+  color-scheme: light;
+  --au-bg: #f6f6f2;
+  --au-surface: #ffffff;
+  --au-surface-2: #ededeb;
+  --au-line: rgb(17 17 16 / 0.17);
+  --au-line-strong: rgb(17 17 16 / 0.35);
+  --au-control: rgb(17 17 16 / 0.55);
+  --au-fg: #111110;
+  --au-fg-2: #3a3a38;
+  --au-fg-3: #6b6862;
+  --au-inverse-bg: #111110;
+  --au-inverse-fg: #f6f6f2;
+  --au-inverse-fg-2: #c4c4bd;
+  --au-inverse-hover: #2c2c2a;
+  --au-focus: #111110;
+  --au-scrim: rgb(17 17 16 / 0.35);
+  --au-hatch: rgb(17 17 16 / 0.08);
+  --au-hatch-inverse: rgb(246 246 242 / 0.26);
+}
+/* @end */
+
+/* @theme system-light */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --au-bg: #f6f6f2;
+    --au-surface: #ffffff;
+    --au-surface-2: #ededeb;
+    --au-line: rgb(17 17 16 / 0.17);
+    --au-line-strong: rgb(17 17 16 / 0.35);
+    --au-control: rgb(17 17 16 / 0.55);
+    --au-fg: #111110;
+    --au-fg-2: #3a3a38;
+    --au-fg-3: #6b6862;
+    --au-inverse-bg: #111110;
+    --au-inverse-fg: #f6f6f2;
+    --au-inverse-fg-2: #c4c4bd;
+    --au-inverse-hover: #2c2c2a;
+    --au-focus: #111110;
+    --au-scrim: rgb(17 17 16 / 0.35);
+    --au-hatch: rgb(17 17 16 / 0.08);
+    --au-hatch-inverse: rgb(246 246 242 / 0.26);
+  }
+}
+/* @end */
+
+/* Non-colour tokens (shared by every theme). */
+:root {
+  --au-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --au-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --au-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --au-fs-label: 11px;
+  --au-fs-mono: 12px;
+  --au-fs-dense: 13px;
+  --au-fs-body: 14px;
+  --au-fs-16: 16px;
+  --au-fs-20: 20px;
+  --au-fs-28: 28px;
+  --au-fs-44: 44px;
+  --au-fs-hero: clamp(52px, 8.4vw, 96px);
+  --au-ls-label: 0.08em;
+  --au-lh-text: 1.5;
+  --au-lh-display: 1.05;
+
+  --au-space-1: 4px;
+  --au-space-2: 8px;
+  --au-space-3: 12px;
+  --au-space-4: 16px;
+  --au-space-5: 24px;
+  --au-space-6: 32px;
+  --au-space-7: 48px;
+  --au-space-8: 72px;
+  --au-space-9: 112px;
+
+  --au-max: 1280px;
+  --au-gutter: 24px;
+  --au-gap: 24px;
+  --au-topbar-h: 48px;
+  --au-control-h: 36px;
+  --au-control-h-sm: 32px;
+  --au-control-h-lg: 44px;
+  --au-row-h: 40px;
+  --au-glyph: 12px;
+
+  --au-dur-fast: 120ms;
+  --au-dur: 140ms;
+  --au-dur-slow: 160ms;
+  --au-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --au-z-bar: 40;
+  --au-z-menu: 60;
+  --au-z-overlay: 80;
+  --au-z-toast: 100;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --au-gutter: 16px;
+    --au-gap: 16px;
+  }
+}

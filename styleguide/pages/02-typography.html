@@ -1,0 +1,66 @@
+<section class="sg-page" data-page="typography" data-title="Typography" data-num="02" data-lead="Display, labels, prose, links, kbd">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">02 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Typography</h1>
+    <p class="sg-page__lead">An italic serif for voice, a mono for structure, a neutral sans for reading. Tabular numerals in tables and stats.</p>
+  </header>
+
+  <div class="sg-block" id="titles" data-title="Titles and labels">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Titles and labels</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Display and headings">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <span class="au-eyebrow">00 &mdash; Eyebrow label</span>
+          <h1 class="au-display">Display title<span class="au-title-2">second line quieter.</span></h1>
+          <h2 class="au-h1">Page title, 44px</h2>
+          <h3 class="au-h2">Section title, 28px</h3>
+          <h4 class="au-h3">Heading 20px</h4>
+          <h5 class="au-h4">Heading 16px</h5>
+          <h6 class="au-h5">Heading 14px</h6>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Text styles">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <p class="au-lead">Lead paragraph at 16px in the secondary text colour, capped at 62 characters for comfortable reading.</p>
+          <p class="au-text">Body text at 14px. <span class="au-secondary">Secondary text</span>, <span class="au-muted">muted text</span> and <span class="au-mono">monospace text</span> sit in the same line without changing the rhythm.</p>
+          <p class="au-text-sm au-num">Dense 13px with tabular numerals: 1,284 &middot; 0.912 &middot; 12:04:55</p>
+          <p class="au-caption">Caption in mono 12px: Fig. 3. Run timeline</p>
+          <span class="au-label">Label in mono caps</span>
+          <p class="au-wrap sg-w-sm au-text-sm" style="border:1px dashed var(--au-line-strong);padding:8px">https://api.northwind.example/v1/very/long/unbroken/path/segments/that/must/wrap/safely?with=query&and=more</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="links" data-title="Links and kbd">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Links and kbd</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Links, arrows and keys">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <a class="au-link" href="#/typography">Plain link with a hairline underline</a>
+          <a class="au-link au-link--arrow" href="#/typography">Link with an arrow that nudges</a>
+          <a class="au-link au-link--external" href="#/typography">External link</a>
+          <span class="au-text-sm">Open the palette with <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span>, search with <kbd class="au-kbd">/</kbd>, see shortcuts with <kbd class="au-kbd">?</kbd>.</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="prose" data-title="Prose">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Prose</h2></div>
+    <p class="sg-block__desc"><code>au-prose</code> styles raw HTML such as rendered answers or descriptions. Citations use <code>au-cite</code>; search hits use <code>au-hit</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Rendered answer with citations">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="au-prose">
+            <h2>Returns and exchanges</h2>
+            <p>Northwind Outfitters accepts returns within <strong>30 days</strong> of delivery for unworn items in their original packaging<a class="au-cite" href="#/typography" aria-label="Source 1">1</a>. Footwear can be exchanged once for a different size<a class="au-cite" href="#/typography" aria-label="Source 2">2</a>.</p>
+            <ul><li>Start a return from the order page.</li><li>Print the prepaid label.</li><li>Drop the parcel at any carrier point.</li></ul>
+            <blockquote>Refunds arrive within five business days of the parcel being scanned.</blockquote>
+            <p>Search term in context: the <mark class="au-hit">return</mark> window starts at delivery. Use <code>order_id</code> to look up an order.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

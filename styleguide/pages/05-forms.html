@@ -1,0 +1,100 @@
+<section class="sg-page" data-page="forms" data-title="Forms" data-num="05" data-lead="Inputs, select, textarea, checkbox, radio, switch, segmented, search">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">05 &mdash; Components</span>
+    <h1 class="sg-page__title">Forms</h1>
+    <p class="sg-page__lead">36px controls on <code>--au-surface</code> with a 1px control border, mono caps labels above and help text below. Errors are an inverse block under the field that starts with <code>!</code>; the field gets a 2px border.</p>
+  </header>
+
+  <div class="sg-block" id="inputs" data-title="Text inputs">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Text inputs</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Field, input, select, textarea">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-field"><label class="au-field__label" for="f-name">Agent name<span class="au-field__req">Required</span></label><input id="f-name" class="au-input" value="Order status agent"><span class="au-field__help">Shown in the agent list and in run history.</span></div>
+          <div class="au-field"><label class="au-field__label" for="f-id">Identifier</label><input id="f-id" class="au-input au-input--mono" placeholder="agent_order_status"><span class="au-field__help">Lowercase letters, digits and underscores.</span></div>
+          <div class="au-field"><label class="au-field__label" for="f-model">Model</label><select id="f-model" class="au-select"><option>northwind-small</option><option>northwind-medium</option><option>northwind-large</option></select></div>
+          <div class="au-field"><label class="au-field__label" for="f-ep">Endpoint</label><div class="au-input-group"><span class="au-input-group__addon">https://</span><input id="f-ep" class="au-input au-input--mono" value="api.northwind.example"></div></div>
+          <div class="au-field" style="grid-column:1/-1"><label class="au-field__label" for="f-desc">Instructions</label><textarea id="f-desc" class="au-textarea" placeholder="Describe what the agent should do"></textarea></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Error, disabled and read-only">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-field"><label class="au-field__label" for="f-err">Webhook URL</label><input id="f-err" class="au-input" value="ftp://nope" aria-invalid="true" aria-describedby="f-err-msg"><div class="au-field__error" id="f-err-msg" role="alert">Use an https:// address.</div></div>
+          <div class="au-field"><label class="au-field__label" for="f-dis">Region</label><input id="f-dis" class="au-input" value="eu-west" disabled></div>
+          <div class="au-field"><label class="au-field__label" for="f-ro">Key id</label><input id="f-ro" class="au-input au-input--mono" value="key_01HZX9" readonly></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="choices" data-title="Checkbox, radio and switch">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Checkbox, radio and switch</h2></div>
+    <p class="sg-block__desc">Square checkbox with a drawn check, circular radio with a centre dot, and a switch that is a square track with a sliding block. All have 32px hit areas.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Choices">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <fieldset class="au-fieldset"><legend>Notify me</legend>
+            <label class="au-check"><input type="checkbox" class="au-check__input" checked><span class="au-check__label">Run failed</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input"><span class="au-check__label">Approval needed</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input" id="sg-indet"><span class="au-check__label">Indeterminate</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input" disabled><span class="au-check__label">Disabled</span></label>
+          </fieldset>
+          <fieldset class="au-fieldset"><legend>Retrieval</legend>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input" checked><span class="au-radio__label">Hybrid</span></label>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input"><span class="au-radio__label">Vector only</span></label>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input"><span class="au-radio__label">Keyword only</span></label>
+          </fieldset>
+          <fieldset class="au-fieldset"><legend>Behaviour</legend>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" checked><span class="au-switch__label">Require approval</span></label>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input"><span class="au-switch__label">Stream tokens</span></label>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" disabled><span class="au-switch__label">Disabled</span></label>
+          </fieldset>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="segmented" data-title="Segmented control and search">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Segmented control and search</h2></div>
+    <p class="sg-block__desc">The segmented control is a radio group: arrow keys move the selection. The search field shows the <kbd class="au-kbd">/</kbd> shortcut while empty and a clear button once it has text.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Segmented and search">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <div class="au-segmented" role="radiogroup" aria-label="Status filter">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" class="au-segmented__item" data-value="all">All</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="running">Running</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="failed">Failed</button>
+          </div>
+          <div class="au-segmented au-segmented--sm" aria-label="Pure CSS variant (radio inputs)">
+            <label class="au-segmented__item"><input type="radio" name="seg2" checked>Day</label>
+            <label class="au-segmented__item"><input type="radio" name="seg2">Week</label>
+            <label class="au-segmented__item"><input type="radio" name="seg2">Month</label>
+          </div>
+          <div class="au-search sg-w-sm"><label class="au-sr-only" for="f-search">Search runs</label><input id="f-search" type="search" class="au-input au-search__input" placeholder="Search runs" data-sg-search><span class="au-search__hint"><kbd class="au-kbd">/</kbd></span><button type="button" class="au-search__clear" aria-label="Clear search"></button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="form-layout" data-title="Form layout">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Form layout</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="A complete form">
+        <div class="sg-demo__stage">
+          <form class="au-panel sg-w-md" onsubmit="return false">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 9.</span><span class="au-panel__title">New collection</span></div>
+            <div class="au-panel__body"><div class="au-form">
+              <div class="au-field"><label class="au-field__label" for="c-name">Name<span class="au-field__req">Required</span></label><input id="c-name" class="au-input" placeholder="Support articles"></div>
+              <div class="au-form__row">
+                <div class="au-field"><label class="au-field__label" for="c-chunk">Chunk size</label><input id="c-chunk" type="number" class="au-input au-num" value="512"></div>
+                <div class="au-field"><label class="au-field__label" for="c-over">Overlap</label><input id="c-over" type="number" class="au-input au-num" value="64"></div>
+              </div>
+              <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" checked><span class="au-switch__label">Re-index when files change</span></label>
+            </div></div>
+            <div class="au-panel__footer"><span class="au-grow"></span><button type="button" class="au-btn au-btn--ghost">Cancel</button><button type="submit" class="au-btn au-btn--primary">Create collection</button></div>
+          </form>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

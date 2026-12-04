@@ -1,0 +1,45 @@
+/* Utilities. Small and explicit; spacing follows the 4px scale. */
+.au-m-0 { margin: 0 !important; }
+.au-mt-1 { margin-block-start: 4px !important; }
+.au-mt-2 { margin-block-start: 8px !important; }
+.au-mt-3 { margin-block-start: 12px !important; }
+.au-mt-4 { margin-block-start: 16px !important; }
+.au-mt-5 { margin-block-start: 24px !important; }
+.au-mt-6 { margin-block-start: 32px !important; }
+.au-mt-7 { margin-block-start: 48px !important; }
+.au-mb-2 { margin-block-end: 8px !important; }
+.au-mb-4 { margin-block-end: 16px !important; }
+.au-mb-5 { margin-block-end: 24px !important; }
+.au-mb-6 { margin-block-end: 32px !important; }
+.au-p-4 { padding: 16px !important; }
+.au-p-5 { padding: 24px !important; }
+.au-border { border: 1px solid var(--au-line-strong); }
+.au-border-t { border-top: 1px solid var(--au-line); }
+.au-border-b { border-bottom: 1px solid var(--au-line); }
+.au-surface { background: var(--au-surface); }
+.au-surface-2 { background: var(--au-surface-2); }
+.au-inverse { background: var(--au-inverse-bg); color: var(--au-inverse-fg); --au-focus: var(--au-inverse-fg); }
+.au-hatch { background-image: repeating-linear-gradient(135deg, var(--au-hatch) 0 1px, transparent 1px 6px); }
+.au-hatch-inverse { background-image: repeating-linear-gradient(135deg, var(--au-hatch-inverse) 0 1px, transparent 1px 6px); }
+.au-w-full { inline-size: 100%; }
+.au-text-end { text-align: end; }
+.au-text-center { text-align: center; }
+.au-block { display: block; }
+.au-flex { display: flex; }
+.au-hidden { display: none !important; }
+[hidden] { display: none !important; }
+.au-gap-2 { gap: 8px; }
+.au-gap-4 { gap: 16px; }
+.au-gap-5 { gap: 24px; }
+.au-items-center { align-items: center; }
+.au-justify-between { justify-content: space-between; }
+.au-fs-sm { font-size: var(--au-fs-dense); }
+.au-fs-xs { font-size: var(--au-fs-mono); }
+.au-fw-600 { font-weight: 600; }
+.au-pointer { cursor: pointer; }
+
+/* Print: black on white, no chrome. */
+@media print {
+  .au-topbar, .au-sidelabel, .au-toasts, .au-skip { display: none !important; }
+  body.au-body { background: #fff; color: #000; }
+}

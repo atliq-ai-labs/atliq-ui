@@ -1,0 +1,66 @@
+<section class="sg-page" data-page="overview" data-title="Overview" data-num="00" data-lead="Principles, install, index">
+  <div class="sg-hero-wrap">
+    <div class="au-hero">
+      <div class="au-hero__art"><canvas data-au-halftone data-variant="orb" data-cell="8" data-seed="4" data-speed="0.8"></canvas></div>
+      <div class="au-hero__body">
+        <span class="au-hero__eyebrow">00 &mdash; Atliq UI 1.0</span>
+        <h1 class="au-hero__title">Black and white,<span class="au-hero__title-2">on purpose.</span></h1>
+        <p class="au-hero__lede">One quiet design system for every Atliq AI product: italic serif titles, mono labels, hairline rules, square corners and a single image motif. No accent colour, so structure does the work.</p>
+        <div class="au-hero__actions">
+          <a class="au-btn au-btn--primary" href="#/tokens">Read the tokens</a>
+          <a class="au-btn au-btn--secondary" href="example.html">Open the example screen</a>
+        </div>
+      </div>
+      <span class="au-hero__fig">Fig. 0. A dithered orbit</span>
+    </div>
+  </div>
+
+  <div class="sg-block" id="principles" data-title="Principles">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Principles</h2></div>
+    <div class="sg-principles">
+      <div class="sg-principle"><div><h3>Monochrome, so structure does the work</h3><p>Hierarchy comes from size, weight, spacing, rules, inversion and glyphs. Status is always text plus a glyph, never colour alone.</p></div></div>
+      <div class="sg-principle"><div><h3>Calm density</h3><p>Developer tools are dense: hairline tables, 13px text, tight rows. Wide margins, large titles and clear grouping keep a screen readable in one pass.</p></div></div>
+      <div class="sg-principle"><div><h3>Every screen answers: where am I, what can I do next?</h3><p>Page header with eyebrow, title, one-line description and the primary action. Every empty state names the next step and offers it as a button.</p></div></div>
+      <div class="sg-principle"><div><h3>Keyboard first</h3><p>Visible focus everywhere, shortcuts for frequent actions, a command palette on <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span> and <kbd class="au-kbd">?</kbd> for the shortcut sheet.</p></div></div>
+      <div class="sg-principle"><div><h3>Feedback within 100 ms</h3><p>Hatch skeletons instead of spinners, optimistic updates with undo toasts, inline validation next to the field, confirmations only for destructive actions and always naming what will be deleted.</p></div></div>
+      <div class="sg-principle"><div><h3>Accessible</h3><p>WCAG AA contrast in both themes (verified by a test), a 2px focus outline, targets of at least 32px, reduced motion turns every animation off, semantic HTML and <code>aria-live</code> for toasts and async results.</p></div></div>
+      <div class="sg-principle"><div><h3>Motion answers a gesture</h3><p>120 to 160 ms, ease-out: arrows nudge 3px, rows lighten, panels slide. The halftone may drift slowly and stops under reduced motion.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="install" data-title="Install">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Install</h2></div>
+    <p class="sg-block__desc">Two distributions share one stylesheet. Server-rendered products take the CSS-only archive; React products take the npm package, which wraps the same classes.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="CSS only (Jinja2, HTMX, any server-rendered stack)">
+        <div class="sg-demo__stage sg-demo__stage--flush" data-sg-skip-chips>
+<div class="au-code"><div class="au-code__bar"><span class="au-code__lang">shell</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>mkdir -p static/atliq-ui
+tar -xzf atliq-ui-css-1.0.0.tgz -C static/atliq-ui</code></pre></div>
+<div class="au-code" style="border-top:0"><div class="au-code__bar"><span class="au-code__lang">html</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>&lt;html lang="en" data-theme="dark"&gt;
+&lt;head&gt;
+  &lt;script src="/static/atliq-ui/theme.js"&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="/static/atliq-ui/atliq-ui.css"&gt;
+&lt;/head&gt;
+&lt;body class="au-body"&gt; ... &lt;script src="/static/atliq-ui/halftone.js"&gt;&lt;/script&gt;</code></pre></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="React">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+<div class="au-code"><div class="au-code__bar"><span class="au-code__lang">shell</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>npm install ./atliq-ui-1.0.0.tgz</code></pre></div>
+<div class="au-code" style="border-top:0"><div class="au-code__bar"><span class="au-code__lang">tsx</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>import "@atliq/ui/styles.css";
+import { Button, PageHeader } from "@atliq/ui";
+
+export const Page = () =&gt; (
+  &lt;PageHeader eyebrow="01 &mdash; Agents" title="Agents" actions={&lt;Button variant="primary"&gt;New agent&lt;/Button&gt;} /&gt;
+);</code></pre></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="index" data-title="Index of components">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Index of components</h2></div>
+    <p class="sg-block__desc">Everything below has a live example with copyable class names and markup. <kbd class="au-kbd">Ctrl</kbd> <kbd class="au-kbd">K</kbd> jumps to any of them.</p>
+    <div class="au-list" id="sg-overview-index"></div>
+  </div>
+</section>

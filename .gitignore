@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src/react/dist/
+src/react/README.md
+src/react/LICENSE
+src/react/LICENSE-FONTS.txt
+coverage/
+*.log
+.DS_Store

@@ -1,0 +1,57 @@
+<section class="sg-page" data-page="buttons" data-title="Buttons" data-num="04" data-lead="Primary, secondary, ghost, danger, icon, loading">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">04 &mdash; Components</span>
+    <h1 class="sg-page__title">Buttons</h1>
+    <p class="sg-page__lead">Mono 12px, 36px high, square. One primary action per view; the primary button ends with an arrow that nudges 3px on hover.</p>
+  </header>
+
+  <div class="sg-block" id="button-variants" data-title="Variants">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Variants</h2></div>
+    <p class="sg-block__desc"><code>au-btn--primary</code> is inverse, <code>--secondary</code> has a hairline border, <code>--ghost</code> is text with an underline on hover, <code>--danger</code> carries a <code>!</code> glyph and inverts at the confirm step. There is no red.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Variants">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--primary">New agent</button>
+          <button type="button" class="au-btn au-btn--secondary">Save draft</button>
+          <button type="button" class="au-btn au-btn--ghost">Cancel</button>
+          <button type="button" class="au-btn au-btn--danger">Delete agent</button>
+          <button type="button" class="au-btn au-btn--danger is-confirming">Confirm delete</button>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Sizes and states">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--primary au-btn--sm">Small</button>
+          <button type="button" class="au-btn au-btn--primary">Default</button>
+          <button type="button" class="au-btn au-btn--primary au-btn--lg">Large</button>
+          <button type="button" class="au-btn au-btn--secondary" disabled>Disabled</button>
+          <button type="button" class="au-btn au-btn--primary is-loading" aria-busy="true">Running</button>
+          <button type="button" class="au-btn au-btn--secondary is-loading" aria-busy="true">Saving</button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--arrow">Open run</button>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Icon buttons, groups and block">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-label="Add"><span class="au-ic au-ic--plus" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-label="More actions"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--ghost au-btn--icon" aria-label="Close"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button>
+          <span class="au-btn-group">
+            <button type="button" class="au-btn au-btn--secondary au-btn--sm"><span class="au-ic au-ic--arrow-left" aria-hidden="true"></span>Prev</button>
+            <button type="button" class="au-btn au-btn--secondary au-btn--sm">Next<span class="au-ic au-ic--arrow" aria-hidden="true"></span></button>
+          </span>
+          <button type="button" class="au-btn au-btn--secondary au-btn--sm"><span class="au-ic au-ic--play" aria-hidden="true"></span>Run</button>
+          <div class="sg-w-sm"><button type="button" class="au-btn au-btn--primary au-btn--block">Continue</button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="button-glyphs" data-title="Glyphs">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Glyphs</h2></div>
+    <p class="sg-block__desc">No icon font and no data URIs: every glyph is a <code>clip-path</code> polygon painted in <code>currentColor</code>, so it follows text colour, works under a strict CSP and never falls back to another font.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Glyph set (au-ic)">
+        <div class="sg-demo__stage sg-demo__stage--row" id="sg-glyphs"></div>
+      </figure>
+    </div>
+  </div>
+</section>

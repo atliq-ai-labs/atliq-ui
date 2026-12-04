@@ -1,0 +1,121 @@
+<section class="sg-page" data-page="overlays" data-title="Overlays" data-num="09" data-lead="Tooltip, modal, drawer, toasts, command palette">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">09 &mdash; Components</span>
+    <h1 class="sg-page__title">Overlays</h1>
+    <p class="sg-page__lead">A scrim, a focus trap, <kbd class="au-kbd">Esc</kbd> to close and focus returned to the trigger. The first field is focused and the primary action sits bottom-right. Each demo has a static preview and a live trigger.</p>
+  </header>
+
+  <div class="sg-block" id="tooltip" data-title="Tooltip">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Tooltip</h2></div>
+    <p class="sg-block__desc">Inverse, mono, 250 ms delay. Shown on hover and keyboard focus. Server-rendered pages can use the attribute form with no script: <code>data-au-tip="Copy link"</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tooltips">
+        <div class="sg-demo__stage sg-demo__stage--row" style="padding-block:56px 40px">
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" data-au-tip="Copy link" aria-label="Copy link"><span class="au-ic au-ic--copy" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--secondary" data-au-tip="Runs the agent with the sample input">Run sample</button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" data-au-tip="More below" data-au-tip-pos="bottom" aria-label="More"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+          <span class="au-tooltip" role="tooltip" style="position:static">Static tooltip: Cancel run</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="modal" data-title="Modal">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Modal</h2></div>
+    <p class="sg-block__desc">Destructive actions require typing the name or a second click, and always name what will be deleted.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Confirm destructive action">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay">
+            <div class="au-modal" id="sg-modal-preview" role="presentation">
+              <div class="au-modal__dialog au-modal__dialog--sm" role="alertdialog" aria-modal="true" aria-labelledby="sg-m-title" aria-describedby="sg-m-desc">
+                <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Delete agent</span><h2 class="au-modal__title" id="sg-m-title">Delete &ldquo;Returns triage&rdquo;?</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+                <div class="au-modal__body"><p id="sg-m-desc" class="au-text-sm">This removes the agent, its 14 versions and its run history. It cannot be undone.</p>
+                  <div class="au-field au-mt-4"><label class="au-field__label" for="sg-m-confirm">Type Returns triage to confirm</label><input id="sg-m-confirm" class="au-input" autocomplete="off" data-sg-confirm-name="Returns triage"></div></div>
+                <div class="au-modal__footer"><button type="button" class="au-btn au-btn--ghost" data-sg-close>Cancel</button><button type="button" class="au-btn au-btn--danger" data-sg-confirm-button disabled>Delete agent</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-clone="sg-modal-preview">Open it live</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="drawer" data-title="Drawer">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Drawer</h2></div>
+    <p class="sg-block__desc">A panel that slides in from the edge for details that should not lose the page behind them.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Run details drawer">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay">
+            <div class="au-drawer" id="sg-drawer-preview">
+              <aside class="au-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="sg-d-title">
+                <div class="au-drawer__header"><div class="au-drawer__titles"><span class="au-eyebrow">Run</span><h2 class="au-drawer__title" id="sg-d-title">run_4821</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-drawer__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+                <div class="au-drawer__body"><dl class="au-kv"><div><dt>Agent</dt><dd>Order status agent</dd></div><div><dt>Status</dt><dd><span class="au-badge au-badge--running">Running</span></dd></div><div><dt>Started</dt><dd class="au-num">09:41:07</dd></div></dl></div>
+                <div class="au-drawer__footer"><button type="button" class="au-btn au-btn--secondary" data-sg-close>Close</button><button type="button" class="au-btn au-btn--primary">Open full run</button></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-clone="sg-drawer-preview">Open it live</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="toast" data-title="Toasts">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Toasts</h2></div>
+    <p class="sg-block__desc">Bottom-left stack, hairline box, an Undo link when reversible and a 6 second auto-dismiss (never for errors). The region is <code>aria-live="polite"</code>; errors use <code>role="alert"</code> and are inverse.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Toast stack">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-static-overlay" style="block-size:200px;background:var(--au-bg)">
+            <div class="au-toasts" style="position:absolute;inset-inline-start:12px;inset-block-end:12px">
+              <div class="au-toast" role="status" style="animation:none"><div class="au-toast__body"><span class="au-toast__msg">Agent saved.</span></div><div class="au-toast__actions"><button type="button" class="au-toast__action">Undo</button><button type="button" class="au-toast__close" aria-label="Dismiss"></button></div><span class="au-toast__timer" style="--au-toast-ms:6000ms;animation:none;transform:scaleX(0.6)"></span></div>
+              <div class="au-toast au-toast--error" role="alert" style="animation:none"><div class="au-toast__body"><span class="au-toast__title">Run failed</span><span class="au-toast__msg">The order service did not respond within 10 s.</span></div><div class="au-toast__actions"><button type="button" class="au-toast__close" aria-label="Dismiss"></button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-toast="Agent saved.">Show a toast</button><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-toast="The order service did not respond within 10 s." data-sg-toast-kind="error">Show an error</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="palette" data-title="Command palette">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Command palette</h2></div>
+    <p class="sg-block__desc">Press <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span> anywhere to jump to pages and run actions. The selected row is inverted; arrow keys move, <kbd class="au-kbd">Enter</kbd> runs, <kbd class="au-kbd">Esc</kbd> closes.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Command palette">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay" style="block-size:380px">
+            <div class="au-cmdk" style="padding-top:28px">
+              <div class="au-cmdk__panel" role="dialog" aria-label="Command palette">
+                <div class="au-cmdk__bar"><span class="au-cmdk__prompt" aria-hidden="true"></span><input class="au-cmdk__input" placeholder="Jump to a page or run an action" value="ret" aria-label="Command"></div>
+                <ul class="au-cmdk__list" role="listbox" aria-label="Results">
+                  <li class="au-cmdk__group" role="presentation">Pages</li>
+                  <li class="au-cmdk__item" role="option" aria-selected="true"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Returns triage</span><span class="au-cmdk__item-hint">Agent</span></span><span class="au-cmdk__item-end"><span class="au-cmdk__arrow"></span></span></li>
+                  <li class="au-cmdk__item" role="option" aria-selected="false"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Retrieval settings</span><span class="au-cmdk__item-hint">Settings</span></span><span class="au-cmdk__item-end"><span class="au-cmdk__arrow"></span></span></li>
+                  <li class="au-cmdk__group" role="presentation">Actions</li>
+                  <li class="au-cmdk__item" role="option" aria-selected="false"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Retry last failed run</span></span><span class="au-cmdk__item-end"><kbd class="au-kbd">R</kbd></span></li>
+                </ul>
+                <div class="au-cmdk__footer"><span><kbd class="au-kbd">&uarr;</kbd><kbd class="au-kbd">&darr;</kbd> navigate</span><span><kbd class="au-kbd">Enter</kbd> open</span><span><kbd class="au-kbd">Esc</kbd> close</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-palette>Open it live</button></div>
+      </figure>
+      <figure class="sg-demo" data-title="Shortcut sheet">
+        <div class="sg-demo__stage">
+          <div class="au-shortcuts">
+            <div class="au-shortcuts__row"><span>Command palette</span><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span></div>
+            <div class="au-shortcuts__row"><span>Focus search</span><kbd class="au-kbd">/</kbd></div>
+            <div class="au-shortcuts__row"><span>Show shortcuts</span><kbd class="au-kbd">?</kbd></div>
+            <div class="au-shortcuts__row"><span>Toggle theme</span><kbd class="au-kbd">T</kbd></div>
+            <div class="au-shortcuts__row"><span>Close overlay</span><kbd class="au-kbd">Esc</kbd></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

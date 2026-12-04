@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atliq UI: style guide</title>
+  <meta name="description" content="Living style guide of the Atliq UI design system: tokens, components, motion and a full example screen.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <script src="../dist/css/theme.js"></script>
+  <link rel="stylesheet" href="../dist/css/atliq-ui.css">
+  <link rel="stylesheet" href="styleguide.css">
+</head>
+<body class="au-body">
+  <a class="au-skip" href="#sg-main">Skip to content</a>
+
+  <header class="au-topbar">
+    <div class="au-topbar__inner">
+      <a class="au-topbar__brand" href="#/overview" aria-label="Atliq AI style guide, home">
+        <span class="au-mark" aria-hidden="true"></span>
+        <span class="au-topbar__wordmark">Atliq AI</span>
+        <span class="au-topbar__product">Style guide</span>
+      </a>
+      <nav class="au-topbar__nav" aria-label="Sections">
+        <a class="au-topbar__link" href="#/overview"><span>Overview</span></a>
+        <a class="au-topbar__link" href="#/tokens"><span>Tokens</span></a>
+        <a class="au-topbar__link" href="#/buttons"><span>Components</span></a>
+        <a class="au-topbar__link" href="#/motion"><span>Motion</span></a>
+        <a class="au-topbar__link" href="example.html"><span>Example</span></a>
+      </nav>
+      <div class="au-topbar__actions">
+        <button type="button" class="au-topbar__cmd" data-sg-open-palette aria-label="Open command palette">
+          <span class="au-hide-sm">Jump to</span><kbd class="au-kbd">Ctrl K</kbd>
+        </button>
+        <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+  <div class="au-sidelabel" aria-hidden="true">Atliq AI &middot; Style guide &middot; v1.0.0</div>
+
+  <div class="sg-layout au-container">
+    <aside class="sg-side" aria-label="Style guide index">
+      <details class="sg-index" id="sg-index" open>
+        <summary class="sg-index__summary"><span>Index</span></summary>
+        <nav class="sg-index__nav" id="sg-nav" aria-label="Components"></nav>
+      </details>
+    </aside>
+
+    <main id="sg-main" class="sg-main" tabindex="-1">
+<section class="sg-page" data-page="overview" data-title="Overview" data-num="00" data-lead="Principles, install, index">
+  <div class="sg-hero-wrap">
+    <div class="au-hero">
+      <div class="au-hero__art"><canvas data-au-halftone data-variant="orb" data-cell="8" data-seed="4" data-speed="0.8"></canvas></div>
+      <div class="au-hero__body">
+        <span class="au-hero__eyebrow">00 &mdash; Atliq UI 1.0</span>
+        <h1 class="au-hero__title">Black and white,<span class="au-hero__title-2">on purpose.</span></h1>
+        <p class="au-hero__lede">One quiet design system for every Atliq AI product: italic serif titles, mono labels, hairline rules, square corners and a single image motif. No accent colour, so structure does the work.</p>
+        <div class="au-hero__actions">
+          <a class="au-btn au-btn--primary" href="#/tokens">Read the tokens</a>
+          <a class="au-btn au-btn--secondary" href="example.html">Open the example screen</a>
+        </div>
+      </div>
+      <span class="au-hero__fig">Fig. 0. A dithered orbit</span>
+    </div>
+  </div>
+
+  <div class="sg-block" id="principles" data-title="Principles">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Principles</h2></div>
+    <div class="sg-principles">
+      <div class="sg-principle"><div><h3>Monochrome, so structure does the work</h3><p>Hierarchy comes from size, weight, spacing, rules, inversion and glyphs. Status is always text plus a glyph, never colour alone.</p></div></div>
+      <div class="sg-principle"><div><h3>Calm density</h3><p>Developer tools are dense: hairline tables, 13px text, tight rows. Wide margins, large titles and clear grouping keep a screen readable in one pass.</p></div></div>
+      <div class="sg-principle"><div><h3>Every screen answers: where am I, what can I do next?</h3><p>Page header with eyebrow, title, one-line description and the primary action. Every empty state names the next step and offers it as a button.</p></div></div>
+      <div class="sg-principle"><div><h3>Keyboard first</h3><p>Visible focus everywhere, shortcuts for frequent actions, a command palette on <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span> and <kbd class="au-kbd">?</kbd> for the shortcut sheet.</p></div></div>
+      <div class="sg-principle"><div><h3>Feedback within 100 ms</h3><p>Hatch skeletons instead of spinners, optimistic updates with undo toasts, inline validation next to the field, confirmations only for destructive actions and always naming what will be deleted.</p></div></div>
+      <div class="sg-principle"><div><h3>Accessible</h3><p>WCAG AA contrast in both themes (verified by a test), a 2px focus outline, targets of at least 32px, reduced motion turns every animation off, semantic HTML and <code>aria-live</code> for toasts and async results.</p></div></div>
+      <div class="sg-principle"><div><h3>Motion answers a gesture</h3><p>120 to 160 ms, ease-out: arrows nudge 3px, rows lighten, panels slide. The halftone may drift slowly and stops under reduced motion.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="install" data-title="Install">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Install</h2></div>
+    <p class="sg-block__desc">Two distributions share one stylesheet. Server-rendered products take the CSS-only archive; React products take the npm package, which wraps the same classes.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="CSS only (Jinja2, HTMX, any server-rendered stack)">
+        <div class="sg-demo__stage sg-demo__stage--flush" data-sg-skip-chips>
+<div class="au-code"><div class="au-code__bar"><span class="au-code__lang">shell</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>mkdir -p static/atliq-ui
+tar -xzf atliq-ui-css-1.0.0.tgz -C static/atliq-ui</code></pre></div>
+<div class="au-code" style="border-top:0"><div class="au-code__bar"><span class="au-code__lang">html</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>&lt;html lang="en" data-theme="dark"&gt;
+&lt;head&gt;
+  &lt;script src="/static/atliq-ui/theme.js"&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="/static/atliq-ui/atliq-ui.css"&gt;
+&lt;/head&gt;
+&lt;body class="au-body"&gt; ... &lt;script src="/static/atliq-ui/halftone.js"&gt;&lt;/script&gt;</code></pre></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="React">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+<div class="au-code"><div class="au-code__bar"><span class="au-code__lang">shell</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>npm install ./atliq-ui-1.0.0.tgz</code></pre></div>
+<div class="au-code" style="border-top:0"><div class="au-code__bar"><span class="au-code__lang">tsx</span><button type="button" class="au-code__copy"><span>Copy</span></button></div><pre class="au-code__pre"><code>import "@atliq/ui/styles.css";
+import { Button, PageHeader } from "@atliq/ui";
+
+export const Page = () =&gt; (
+  &lt;PageHeader eyebrow="01 &mdash; Agents" title="Agents" actions={&lt;Button variant="primary"&gt;New agent&lt;/Button&gt;} /&gt;
+);</code></pre></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="index" data-title="Index of components">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Index of components</h2></div>
+    <p class="sg-block__desc">Everything below has a live example with copyable class names and markup. <kbd class="au-kbd">Ctrl</kbd> <kbd class="au-kbd">K</kbd> jumps to any of them.</p>
+    <div class="au-list" id="sg-overview-index"></div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="tokens" data-title="Tokens" data-num="01" data-lead="Colour, contrast, type, space, shape">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">01 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Tokens</h1>
+    <p class="sg-page__lead">Every value is a CSS custom property prefixed <code>--au-</code>. Dark is the default, light is <code>[data-theme="light"]</code>, and with no attribute the system setting decides. Both themes are checked against WCAG AA by a test that reads these very values.</p>
+  </header>
+
+  <div class="sg-block" id="colour" data-title="Colour">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Colour</h2></div>
+    <p class="sg-block__desc">Greys only. Hierarchy is carried by value, weight and inversion; there is no accent. Both palettes are shown here side by side because each panel is a <code>data-theme</code> island.</p>
+    <div class="sg-themes">
+      <div class="sg-theme" data-theme="dark"><div class="sg-theme__name">Dark &middot; default</div><div class="sg-swatches"></div></div>
+      <div class="sg-theme" data-theme="light"><div class="sg-theme__name">Light &middot; [data-theme="light"]</div><div class="sg-swatches"></div></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="contrast" data-title="Contrast">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Contrast</h2></div>
+    <p class="sg-block__desc">Ratios are computed in the browser from the live token values (alpha composited over the page). <code>npm test</code> runs the same maths on the source file and fails the build if any pairing drops below 4.5:1 for text or 3:1 for control borders and focus rings.</p>
+    <div class="sg-themes">
+      <div class="sg-theme" data-theme="dark"><div class="sg-theme__name">Dark</div>
+        <div class="au-table-wrap au-table-wrap--flat"><table class="au-table au-table--dense"><thead><tr><th>Pairing</th><th>Tokens</th><th class="au-num">Ratio</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="sg-theme" data-theme="light"><div class="sg-theme__name">Light</div>
+        <div class="au-table-wrap au-table-wrap--flat"><table class="au-table au-table--dense"><thead><tr><th>Pairing</th><th>Tokens</th><th class="au-num">Ratio</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="type" data-title="Type">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Type</h2></div>
+    <p class="sg-block__desc">Instrument Serif italic for titles, Space Mono for labels, buttons, nav, ids and code, Inter for body text, tables and forms. Fonts are vendored woff2 files with <code>font-display: swap</code>; nothing loads from a CDN.</p>
+    <div class="sg-scale">
+      <div class="sg-scale__row"><span class="sg-scale__meta">Hero<br>72 to 96 &middot; serif italic</span><span class="au-hero-title">Quiet systems<span class="au-title-2">last longer.</span></span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Page title<br>44 &middot; serif italic</span><span class="au-h1">Agents and their runs</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Section title<br>28 &middot; serif italic</span><span class="au-h2">Run timeline</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Heading<br>20 &middot; Inter 600</span><span class="au-h3">Retrieval settings</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Lead<br>16 &middot; Inter</span><span class="au-lead">Hybrid retrieval blends keyword and vector search, then re-ranks the best candidates.</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Body<br>14 &middot; Inter</span><span class="au-text">Body text carries paragraphs, descriptions and form copy at a comfortable 1.5 line height.</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Dense UI<br>13 &middot; Inter</span><span class="au-text-sm">Tables, menus and list rows use 13px with tabular numerals: 1,284.50 &middot; 0.912</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Mono small<br>12 &middot; Space Mono</span><span class="au-caption">run_4821 &middot; 2026-12-01 09:41:07 &middot; 1.82 s</span></div>
+      <div class="sg-scale__row"><span class="sg-scale__meta">Label<br>11 &middot; mono caps &middot; 0.08em</span><span class="au-eyebrow">01 &mdash; Agents</span></div>
+    </div>
+  </div>
+
+  <div class="sg-block" id="space" data-title="Space and shape">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Space and shape</h2></div>
+    <p class="sg-block__desc">A 4px base. Radius is 0 everywhere (the theme dot, the mark and avatars are the only circles). Borders are 1px hairlines and there are no shadows: depth is a border or a surface step. Page width is 1280px with a 24px gutter (16px on phones) on a 12-column grid with 24px gaps.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Space scale (--au-space-1 to 9)">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-space"><b>space-1</b><span class="sg-space__bar" style="inline-size:4px"></span>4px</div>
+          <div class="sg-space"><b>space-2</b><span class="sg-space__bar" style="inline-size:8px"></span>8px</div>
+          <div class="sg-space"><b>space-3</b><span class="sg-space__bar" style="inline-size:12px"></span>12px</div>
+          <div class="sg-space"><b>space-4</b><span class="sg-space__bar" style="inline-size:16px"></span>16px</div>
+          <div class="sg-space"><b>space-5</b><span class="sg-space__bar" style="inline-size:24px"></span>24px</div>
+          <div class="sg-space"><b>space-6</b><span class="sg-space__bar" style="inline-size:32px"></span>32px</div>
+          <div class="sg-space"><b>space-7</b><span class="sg-space__bar" style="inline-size:48px"></span>48px</div>
+          <div class="sg-space"><b>space-8</b><span class="sg-space__bar" style="inline-size:72px"></span>72px</div>
+          <div class="sg-space"><b>space-9</b><span class="sg-space__bar" style="inline-size:112px"></span>112px</div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Borders and surfaces">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-border au-p-4"><span class="au-eyebrow">--au-line-strong</span><p class="au-text-sm au-mt-2">Panel and input borders, dividers that matter.</p></div>
+          <div class="au-border-t au-border-b au-p-4"><span class="au-eyebrow">--au-line</span><p class="au-text-sm au-mt-2">Hairlines between rows and sections.</p></div>
+          <div class="au-surface au-border au-p-4"><span class="au-eyebrow">--au-surface</span><p class="au-text-sm au-mt-2">Panels and inputs sit one step above the page.</p></div>
+          <div class="au-surface-2 au-p-4"><span class="au-eyebrow">--au-surface-2</span><p class="au-text-sm au-mt-2">Hover, selected rows and code.</p></div>
+          <div class="au-inverse au-p-4"><span class="au-eyebrow" style="color:var(--au-inverse-fg-2)">--au-inverse-bg</span><p class="au-text-sm au-mt-2">Primary buttons, selected tabs, tooltips, error blocks.</p></div>
+          <div class="au-hatch au-border au-p-4"><span class="au-eyebrow">--au-hatch</span><p class="au-text-sm au-mt-2">Skeletons and pending states: 8% diagonal lines.</p></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="mark" data-title="Mark and theme dot">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Mark and theme dot</h2></div>
+    <p class="sg-block__desc">The mark is a ring with a solid lower-right quarter, drawn in <code>currentColor</code> and 20px in the bar. The theme dot is a filled circle that inverts the theme.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Mark and dot">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-mark au-mark--lg" aria-hidden="true"></span>
+          <span class="au-mark" aria-hidden="true"></span>
+          <span class="au-topbar__brand"><span class="au-mark" aria-hidden="true"></span><span class="au-topbar__wordmark">Atliq AI</span><span class="au-topbar__product">AgentBuilder</span></span>
+          <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="typography" data-title="Typography" data-num="02" data-lead="Display, labels, prose, links, kbd">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">02 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Typography</h1>
+    <p class="sg-page__lead">An italic serif for voice, a mono for structure, a neutral sans for reading. Tabular numerals in tables and stats.</p>
+  </header>
+
+  <div class="sg-block" id="titles" data-title="Titles and labels">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Titles and labels</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Display and headings">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <span class="au-eyebrow">00 &mdash; Eyebrow label</span>
+          <h1 class="au-display">Display title<span class="au-title-2">second line quieter.</span></h1>
+          <h2 class="au-h1">Page title, 44px</h2>
+          <h3 class="au-h2">Section title, 28px</h3>
+          <h4 class="au-h3">Heading 20px</h4>
+          <h5 class="au-h4">Heading 16px</h5>
+          <h6 class="au-h5">Heading 14px</h6>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Text styles">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <p class="au-lead">Lead paragraph at 16px in the secondary text colour, capped at 62 characters for comfortable reading.</p>
+          <p class="au-text">Body text at 14px. <span class="au-secondary">Secondary text</span>, <span class="au-muted">muted text</span> and <span class="au-mono">monospace text</span> sit in the same line without changing the rhythm.</p>
+          <p class="au-text-sm au-num">Dense 13px with tabular numerals: 1,284 &middot; 0.912 &middot; 12:04:55</p>
+          <p class="au-caption">Caption in mono 12px: Fig. 3. Run timeline</p>
+          <span class="au-label">Label in mono caps</span>
+          <p class="au-wrap sg-w-sm au-text-sm" style="border:1px dashed var(--au-line-strong);padding:8px">https://api.northwind.example/v1/very/long/unbroken/path/segments/that/must/wrap/safely?with=query&and=more</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="links" data-title="Links and kbd">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Links and kbd</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Links, arrows and keys">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <a class="au-link" href="#/typography">Plain link with a hairline underline</a>
+          <a class="au-link au-link--arrow" href="#/typography">Link with an arrow that nudges</a>
+          <a class="au-link au-link--external" href="#/typography">External link</a>
+          <span class="au-text-sm">Open the palette with <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span>, search with <kbd class="au-kbd">/</kbd>, see shortcuts with <kbd class="au-kbd">?</kbd>.</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="prose" data-title="Prose">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Prose</h2></div>
+    <p class="sg-block__desc"><code>au-prose</code> styles raw HTML such as rendered answers or descriptions. Citations use <code>au-cite</code>; search hits use <code>au-hit</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Rendered answer with citations">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="au-prose">
+            <h2>Returns and exchanges</h2>
+            <p>Northwind Outfitters accepts returns within <strong>30 days</strong> of delivery for unworn items in their original packaging<a class="au-cite" href="#/typography" aria-label="Source 1">1</a>. Footwear can be exchanged once for a different size<a class="au-cite" href="#/typography" aria-label="Source 2">2</a>.</p>
+            <ul><li>Start a return from the order page.</li><li>Print the prepaid label.</li><li>Drop the parcel at any carrier point.</li></ul>
+            <blockquote>Refunds arrive within five business days of the parcel being scanned.</blockquote>
+            <p>Search term in context: the <mark class="au-hit">return</mark> window starts at delivery. Use <code>order_id</code> to look up an order.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="layout" data-title="Layout" data-num="03" data-lead="Top bar, page header, grid, panels, stats, rows">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">03 &mdash; Components</span>
+    <h1 class="sg-page__title">Layout</h1>
+    <p class="sg-page__lead">Every screen answers two questions: where am I, and what can I do next. Top bar, page header, then boxed panels on a 12-column grid.</p>
+  </header>
+
+  <div class="sg-block" id="topbar" data-title="Top bar and side label">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Top bar and side label</h2></div>
+    <p class="sg-block__desc">48px, hairline below, sticky. The mark and wordmark, primary navigation as mono links (the active one has a 1px underline at a 2px offset), then the theme dot, a palette hint and the account menu. The side label is the vertical caption on this page's left edge (wide screens only).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Top bar">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <header class="au-topbar" style="position:static">
+            <div class="au-topbar__inner">
+              <a class="au-topbar__brand" href="#/layout"><span class="au-mark" aria-hidden="true"></span><span class="au-topbar__wordmark">Atliq AI</span><span class="au-topbar__product">AgentBuilder</span></a>
+              <nav class="au-topbar__nav" aria-label="Primary">
+                <a class="au-topbar__link" href="#/layout" aria-current="page"><span>Agents</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Runs</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Approvals</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Tools</span></a>
+              </nav>
+              <div class="au-topbar__actions">
+                <button type="button" class="au-topbar__cmd"><span class="au-hide-sm">Search</span><kbd class="au-kbd">Ctrl K</kbd></button>
+                <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+                <button type="button" class="au-avatar" aria-label="Account menu">NW</button>
+              </div>
+            </div>
+          </header>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="page-header" data-title="Page header">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Page header</h2></div>
+    <p class="sg-block__desc">Mono eyebrow with a section number, a 44px italic serif title (a second line in <code>--au-fg-3</code> is allowed), a one-line description and the primary action, right-aligned on desktop and below on phones.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Page header">
+        <div class="sg-demo__stage">
+          <div class="au-page-header" style="padding-block:0">
+            <div class="au-page-header__main">
+              <span class="au-page-header__eyebrow">01 &mdash; Agents</span>
+              <h1 class="au-page-header__title">Agents<span class="au-page-header__title-2">and what they did today.</span></h1>
+              <p class="au-page-header__desc">Build, test and publish agents. Each one is a workflow of models, tools and approvals.</p>
+            </div>
+            <div class="au-page-header__actions"><button type="button" class="au-btn au-btn--secondary">Import</button><button type="button" class="au-btn au-btn--primary">New agent</button></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="section-header" data-title="Section header">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Section header</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Numbered section">
+        <div class="sg-demo__stage">
+          <div class="au-section" style="padding-top:0">
+            <div class="au-section__head"><span class="au-section__num">02</span><h2 class="au-section__title">Recent runs</h2><span class="au-section__aside">24 in the last hour</span></div>
+            <p class="au-text-sm au-secondary">Section content starts below the rule.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="grid" data-title="Grid">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Grid</h2></div>
+    <p class="sg-block__desc"><code>au-grid</code> is 12 columns with 24px gaps; <code>au-col-N</code> spans N columns from 900px up and everything stacks below. <code>au-split</code> is a main column plus a 360px aside.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="12-column grid">
+        <div class="sg-demo__stage">
+          <div class="au-grid">
+            <div class="au-col-8 au-surface au-border au-p-4 au-text-sm">au-col-8</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="panel" data-title="Panel with caption">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Panel with caption</h2></div>
+    <p class="sg-block__desc">A 1px <code>--au-line-strong</code> border, <code>--au-surface</code> background and a mono caption row (<em>Fig. 3. Run timeline</em>) with optional right-aligned actions. Panels never nest more than one level.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Panels">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <section class="au-panel">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 3.</span><span class="au-panel__title">Run timeline</span><span class="au-panel__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Expand</button></span></div>
+            <div class="au-panel__body"><p class="au-text-sm au-secondary">Boxed content with a numbered caption, like a figure in a paper.</p></div>
+            <div class="au-panel__footer"><span>12 events</span><span class="au-grow"></span><span>1.82 s</span></div>
+          </section>
+          <section class="au-panel au-panel--inverse">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 4.</span><span class="au-panel__title">Inverse panel</span></div>
+            <div class="au-panel__body"><p class="au-text-sm">White on black (or the reverse) for the one thing that must be seen.</p></div>
+          </section>
+          <section class="au-panel au-panel--dashed">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 5.</span><span class="au-panel__title">Placeholder panel</span></div>
+            <div class="au-panel__body"><p class="au-text-sm au-secondary">Dashed borders mark drop targets and empty slots.</p></div>
+          </section>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="stat-grid" data-title="Stat grid and metric">
+    <div class="sg-block__head"><span class="sg-block__num">06</span><h2 class="sg-block__title">Stat grid and metric</h2></div>
+    <p class="sg-block__desc">A mono caps label above a 28px serif value (or mono for ids), one hairline between cells. No deltas or diff arrows.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Stat grid">
+        <div class="sg-demo__stage">
+          <div class="au-stat-grid">
+            <div class="au-stat"><span class="au-stat__label">Runs today</span><span class="au-stat__value">1,284</span><span class="au-stat__note">since 00:00 UTC</span></div>
+            <div class="au-stat"><span class="au-stat__label">Median latency</span><span class="au-stat__value">1.82<span class="au-stat__unit">s</span></span><span class="au-stat__note">p95 4.10 s</span></div>
+            <div class="au-stat"><span class="au-stat__label">Success rate</span><span class="au-stat__value">98.4<span class="au-stat__unit">%</span></span><span class="au-stat__note">20 failed</span></div>
+            <div class="au-stat"><span class="au-stat__label">Latest run</span><span class="au-stat__value au-stat__value--mono">run_4821</span><span class="au-stat__note">2 minutes ago</span></div>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Boxed stat grid and standalone metric">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-stat-grid au-stat-grid--boxed au-stat-grid--sm">
+            <div class="au-stat"><span class="au-stat__label">Footprint</span><span class="au-stat__value">3,500<span class="au-stat__unit">sq ft</span></span></div>
+            <div class="au-stat"><span class="au-stat__label">Stores</span><span class="au-stat__value">42</span></div>
+          </div>
+          <div class="au-metric"><span class="au-stat__label">Documents indexed</span><span class="au-stat__value">48,210</span><span class="au-stat__note">across 6 collections</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="list-rows" data-title="List rows">
+    <div class="sg-block__head"><span class="sg-block__num">07</span><h2 class="sg-block__title">List rows</h2></div>
+    <p class="sg-block__desc">Hairline-separated rows with a 14/600 title, a 13px description in <code>--au-fg-3</code> and a <code>→</code> that nudges 3px on hover. The whole row is the link. Used for navigation lists, pickers and empty-state suggestions.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="List rows">
+        <div class="sg-demo__stage">
+          <div class="au-list">
+            <a class="au-list-row" href="#/layout"><span class="au-list-row__lead">01</span><span class="au-list-row__main"><span class="au-list-row__title">Order status agent</span><span class="au-list-row__desc">Answers where-is-my-order questions and escalates exceptions.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--succeeded au-badge--sm">Published</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            <a class="au-list-row" href="#/layout"><span class="au-list-row__lead">02</span><span class="au-list-row__main"><span class="au-list-row__title">Returns triage</span><span class="au-list-row__desc">Classifies return requests and drafts the reply for approval.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--waiting au-badge--sm">Draft</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            <a class="au-list-row" href="#/layout" aria-selected="true"><span class="au-list-row__lead">03</span><span class="au-list-row__main"><span class="au-list-row__title">Warranty lookup</span><span class="au-list-row__desc">Selected row: surface step plus a 2px inverse bar.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="key-value" data-title="Key-value list">
+    <div class="sg-block__head"><span class="sg-block__num">08</span><h2 class="sg-block__title">Key-value list</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Definition list">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <dl class="au-kv">
+            <div><dt>Run id</dt><dd class="au-mono">run_4821</dd></div>
+            <div><dt>Agent</dt><dd>Order status agent</dd></div>
+            <div><dt>Started</dt><dd class="au-num">2026-12-01 09:41:07</dd></div>
+            <div><dt>Duration</dt><dd class="au-num">1.82 s</dd></div>
+            <div><dt>Endpoint</dt><dd class="au-wrap au-mono">https://api.northwind.example/v1/orders/lookup</dd></div>
+          </dl>
+          <dl class="au-kv au-kv--stacked">
+            <div><dt>Model</dt><dd>northwind-small</dd></div>
+            <div><dt>Temperature</dt><dd class="au-num">0.2</dd></div>
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="hero" data-title="Hero and figure">
+    <div class="sg-block__head"><span class="sg-block__num">09</span><h2 class="sg-block__title">Hero and figure</h2></div>
+    <p class="sg-block__desc">The halftone is a generated dither field (value noise through an ordered Bayer matrix, cells of 6 to 10px) in the current theme's colours. It replaces illustrations and photographs. Variants: <code>field</code>, <code>orb</code>, <code>rings</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Halftone variants">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="field" data-cell="8" data-seed="3"></canvas></div><figcaption class="au-figcaption">Fig. 6. Field, cell 8</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="orb" data-cell="6" data-seed="9"></canvas></div><figcaption class="au-figcaption">Fig. 7. Orb, cell 6</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="rings" data-cell="10" data-seed="2"></canvas></div><figcaption class="au-figcaption">Fig. 8. Rings, cell 10</figcaption></figure>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="buttons" data-title="Buttons" data-num="04" data-lead="Primary, secondary, ghost, danger, icon, loading">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">04 &mdash; Components</span>
+    <h1 class="sg-page__title">Buttons</h1>
+    <p class="sg-page__lead">Mono 12px, 36px high, square. One primary action per view; the primary button ends with an arrow that nudges 3px on hover.</p>
+  </header>
+
+  <div class="sg-block" id="button-variants" data-title="Variants">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Variants</h2></div>
+    <p class="sg-block__desc"><code>au-btn--primary</code> is inverse, <code>--secondary</code> has a hairline border, <code>--ghost</code> is text with an underline on hover, <code>--danger</code> carries a <code>!</code> glyph and inverts at the confirm step. There is no red.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Variants">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--primary">New agent</button>
+          <button type="button" class="au-btn au-btn--secondary">Save draft</button>
+          <button type="button" class="au-btn au-btn--ghost">Cancel</button>
+          <button type="button" class="au-btn au-btn--danger">Delete agent</button>
+          <button type="button" class="au-btn au-btn--danger is-confirming">Confirm delete</button>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Sizes and states">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--primary au-btn--sm">Small</button>
+          <button type="button" class="au-btn au-btn--primary">Default</button>
+          <button type="button" class="au-btn au-btn--primary au-btn--lg">Large</button>
+          <button type="button" class="au-btn au-btn--secondary" disabled>Disabled</button>
+          <button type="button" class="au-btn au-btn--primary is-loading" aria-busy="true">Running</button>
+          <button type="button" class="au-btn au-btn--secondary is-loading" aria-busy="true">Saving</button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--arrow">Open run</button>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Icon buttons, groups and block">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-label="Add"><span class="au-ic au-ic--plus" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-label="More actions"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--ghost au-btn--icon" aria-label="Close"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button>
+          <span class="au-btn-group">
+            <button type="button" class="au-btn au-btn--secondary au-btn--sm"><span class="au-ic au-ic--arrow-left" aria-hidden="true"></span>Prev</button>
+            <button type="button" class="au-btn au-btn--secondary au-btn--sm">Next<span class="au-ic au-ic--arrow" aria-hidden="true"></span></button>
+          </span>
+          <button type="button" class="au-btn au-btn--secondary au-btn--sm"><span class="au-ic au-ic--play" aria-hidden="true"></span>Run</button>
+          <div class="sg-w-sm"><button type="button" class="au-btn au-btn--primary au-btn--block">Continue</button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="button-glyphs" data-title="Glyphs">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Glyphs</h2></div>
+    <p class="sg-block__desc">No icon font and no data URIs: every glyph is a <code>clip-path</code> polygon painted in <code>currentColor</code>, so it follows text colour, works under a strict CSP and never falls back to another font.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Glyph set (au-ic)">
+        <div class="sg-demo__stage sg-demo__stage--row" id="sg-glyphs"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="forms" data-title="Forms" data-num="05" data-lead="Inputs, select, textarea, checkbox, radio, switch, segmented, search">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">05 &mdash; Components</span>
+    <h1 class="sg-page__title">Forms</h1>
+    <p class="sg-page__lead">36px controls on <code>--au-surface</code> with a 1px control border, mono caps labels above and help text below. Errors are an inverse block under the field that starts with <code>!</code>; the field gets a 2px border.</p>
+  </header>
+
+  <div class="sg-block" id="inputs" data-title="Text inputs">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Text inputs</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Field, input, select, textarea">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-field"><label class="au-field__label" for="f-name">Agent name<span class="au-field__req">Required</span></label><input id="f-name" class="au-input" value="Order status agent"><span class="au-field__help">Shown in the agent list and in run history.</span></div>
+          <div class="au-field"><label class="au-field__label" for="f-id">Identifier</label><input id="f-id" class="au-input au-input--mono" placeholder="agent_order_status"><span class="au-field__help">Lowercase letters, digits and underscores.</span></div>
+          <div class="au-field"><label class="au-field__label" for="f-model">Model</label><select id="f-model" class="au-select"><option>northwind-small</option><option>northwind-medium</option><option>northwind-large</option></select></div>
+          <div class="au-field"><label class="au-field__label" for="f-ep">Endpoint</label><div class="au-input-group"><span class="au-input-group__addon">https://</span><input id="f-ep" class="au-input au-input--mono" value="api.northwind.example"></div></div>
+          <div class="au-field" style="grid-column:1/-1"><label class="au-field__label" for="f-desc">Instructions</label><textarea id="f-desc" class="au-textarea" placeholder="Describe what the agent should do"></textarea></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Error, disabled and read-only">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-field"><label class="au-field__label" for="f-err">Webhook URL</label><input id="f-err" class="au-input" value="ftp://nope" aria-invalid="true" aria-describedby="f-err-msg"><div class="au-field__error" id="f-err-msg" role="alert">Use an https:// address.</div></div>
+          <div class="au-field"><label class="au-field__label" for="f-dis">Region</label><input id="f-dis" class="au-input" value="eu-west" disabled></div>
+          <div class="au-field"><label class="au-field__label" for="f-ro">Key id</label><input id="f-ro" class="au-input au-input--mono" value="key_01HZX9" readonly></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="choices" data-title="Checkbox, radio and switch">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Checkbox, radio and switch</h2></div>
+    <p class="sg-block__desc">Square checkbox with a drawn check, circular radio with a centre dot, and a switch that is a square track with a sliding block. All have 32px hit areas.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Choices">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <fieldset class="au-fieldset"><legend>Notify me</legend>
+            <label class="au-check"><input type="checkbox" class="au-check__input" checked><span class="au-check__label">Run failed</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input"><span class="au-check__label">Approval needed</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input" id="sg-indet"><span class="au-check__label">Indeterminate</span></label>
+            <label class="au-check"><input type="checkbox" class="au-check__input" disabled><span class="au-check__label">Disabled</span></label>
+          </fieldset>
+          <fieldset class="au-fieldset"><legend>Retrieval</legend>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input" checked><span class="au-radio__label">Hybrid</span></label>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input"><span class="au-radio__label">Vector only</span></label>
+            <label class="au-radio"><input type="radio" name="mode" class="au-radio__input"><span class="au-radio__label">Keyword only</span></label>
+          </fieldset>
+          <fieldset class="au-fieldset"><legend>Behaviour</legend>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" checked><span class="au-switch__label">Require approval</span></label>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input"><span class="au-switch__label">Stream tokens</span></label>
+            <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" disabled><span class="au-switch__label">Disabled</span></label>
+          </fieldset>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="segmented" data-title="Segmented control and search">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Segmented control and search</h2></div>
+    <p class="sg-block__desc">The segmented control is a radio group: arrow keys move the selection. The search field shows the <kbd class="au-kbd">/</kbd> shortcut while empty and a clear button once it has text.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Segmented and search">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <div class="au-segmented" role="radiogroup" aria-label="Status filter">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" class="au-segmented__item" data-value="all">All</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="running">Running</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="failed">Failed</button>
+          </div>
+          <div class="au-segmented au-segmented--sm" aria-label="Pure CSS variant (radio inputs)">
+            <label class="au-segmented__item"><input type="radio" name="seg2" checked>Day</label>
+            <label class="au-segmented__item"><input type="radio" name="seg2">Week</label>
+            <label class="au-segmented__item"><input type="radio" name="seg2">Month</label>
+          </div>
+          <div class="au-search sg-w-sm"><label class="au-sr-only" for="f-search">Search runs</label><input id="f-search" type="search" class="au-input au-search__input" placeholder="Search runs" data-sg-search><span class="au-search__hint"><kbd class="au-kbd">/</kbd></span><button type="button" class="au-search__clear" aria-label="Clear search"></button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="form-layout" data-title="Form layout">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Form layout</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="A complete form">
+        <div class="sg-demo__stage">
+          <form class="au-panel sg-w-md" onsubmit="return false">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 9.</span><span class="au-panel__title">New collection</span></div>
+            <div class="au-panel__body"><div class="au-form">
+              <div class="au-field"><label class="au-field__label" for="c-name">Name<span class="au-field__req">Required</span></label><input id="c-name" class="au-input" placeholder="Support articles"></div>
+              <div class="au-form__row">
+                <div class="au-field"><label class="au-field__label" for="c-chunk">Chunk size</label><input id="c-chunk" type="number" class="au-input au-num" value="512"></div>
+                <div class="au-field"><label class="au-field__label" for="c-over">Overlap</label><input id="c-over" type="number" class="au-input au-num" value="64"></div>
+              </div>
+              <label class="au-switch"><input type="checkbox" role="switch" class="au-switch__input" checked><span class="au-switch__label">Re-index when files change</span></label>
+            </div></div>
+            <div class="au-panel__footer"><span class="au-grow"></span><button type="button" class="au-btn au-btn--ghost">Cancel</button><button type="submit" class="au-btn au-btn--primary">Create collection</button></div>
+          </form>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="status" data-title="Status and tags" data-num="06" data-lead="Badges, tags, chips, avatars">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">06 &mdash; Components</span>
+    <h1 class="sg-page__title">Status and tags</h1>
+    <p class="sg-page__lead">Status is always text plus a glyph, never colour. The same vocabulary covers jobs, builds, approvals and documents.</p>
+  </header>
+
+  <div class="sg-block" id="badges" data-title="Status badges">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Status badges</h2></div>
+    <p class="sg-block__desc">Mono caps 11px in a 1px box. A filled dot that pulses slowly, an empty ring, a half dot, an inverse block with a check, an inverse block with a diagonal hatch and a cross, and a dashed box with a dash.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="The six states">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-badge au-badge--running">Running</span>
+          <span class="au-badge au-badge--queued">Queued</span>
+          <span class="au-badge au-badge--waiting">Waiting</span>
+          <span class="au-badge au-badge--succeeded">Succeeded</span>
+          <span class="au-badge au-badge--failed">Failed</span>
+          <span class="au-badge au-badge--cancelled">Cancelled</span>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Small, neutral and solid">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-badge au-badge--sm au-badge--running">Running</span>
+          <span class="au-badge au-badge--sm au-badge--failed">Failed</span>
+          <span class="au-badge au-badge--neutral">Draft</span>
+          <span class="au-badge au-badge--solid">New</span>
+          <span class="au-badge au-badge--sm au-badge--queued">Indexing 62%</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="tags" data-title="Tags and chips">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Tags and chips</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tags, removable tags and filter chips">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <div class="au-taglist"><span class="au-tag">orders</span><span class="au-tag">returns</span><span class="au-tag au-tag--solid">eu-west</span>
+            <span class="au-tag">pdf<button type="button" class="au-tag__remove" aria-label="Remove pdf"></button></span>
+            <span class="au-tag">policy<button type="button" class="au-tag__remove" aria-label="Remove policy"></button></span></div>
+          <div class="au-taglist" role="group" aria-label="Filters"><button type="button" class="au-chip" aria-pressed="true">All</button><button type="button" class="au-chip" aria-pressed="false">Mine</button><button type="button" class="au-chip" aria-pressed="false">Needs approval</button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="kbd" data-title="Kbd and avatar">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Kbd and avatar</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Keys and avatars">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <kbd class="au-kbd">Esc</kbd><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span><kbd class="au-kbd">/</kbd><kbd class="au-kbd">?</kbd>
+          <span class="au-avatar au-avatar--sm">AK</span><span class="au-avatar">NW</span><span class="au-avatar au-avatar--lg">SJ</span><span class="au-avatar au-avatar--inverse">MT</span>
+          <span class="au-avatar-group"><span class="au-avatar">AK</span><span class="au-avatar">NW</span><span class="au-avatar au-avatar--inverse">+3</span></span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="navigation" data-title="Navigation" data-num="07" data-lead="Tabs, breadcrumb, pagination, stage strip, menus">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">07 &mdash; Components</span>
+    <h1 class="sg-page__title">Navigation</h1>
+    <p class="sg-page__lead">Tabs, breadcrumbs, pagination, the stage strip for pipelines and dropdown menus. Everything is reachable by keyboard with arrow keys.</p>
+  </header>
+
+  <div class="sg-block" id="tabs" data-title="Tabs">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Tabs</h2></div>
+    <p class="sg-block__desc">Mono text with a 2px bottom rule on the active tab and counts in superscript. Arrow keys move between tabs; <kbd class="au-kbd">Home</kbd> and <kbd class="au-kbd">End</kbd> jump to the ends.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tabs with counts">
+        <div class="sg-demo__stage">
+          <div class="au-tabs" role="tablist" aria-label="Agent sections">
+            <button class="au-tab" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" tabindex="0">Overview</button>
+            <button class="au-tab" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" tabindex="-1">Runs<span class="au-tab__count">128</span></button>
+            <button class="au-tab" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" tabindex="-1">Approvals<span class="au-tab__count">3</span></button>
+            <button class="au-tab" role="tab" id="tab-d" aria-selected="false" aria-controls="panel-d" tabindex="-1" disabled>Settings</button>
+          </div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" tabindex="0"><p class="au-text-sm au-secondary">Overview panel. The agent answers order questions and hands off exceptions.</p></div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" tabindex="0" hidden><p class="au-text-sm au-secondary">Runs panel. 128 runs in the last 7 days.</p></div>
+          <div class="au-tabpanel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" tabindex="0" hidden><p class="au-text-sm au-secondary">Approvals panel. Three decisions are waiting.</p></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="breadcrumb" data-title="Breadcrumb">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Breadcrumb</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Breadcrumb">
+        <div class="sg-demo__stage">
+          <nav class="au-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#/navigation">Agents</a></li><li><a href="#/navigation">Order status agent</a></li><li><a href="#/navigation" aria-current="page">Run run_4821</a></li></ol></nav>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="pagination" data-title="Pagination and load more">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Pagination and load more</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Pagination">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <nav class="au-pagination" aria-label="Pagination">
+            <span class="au-pagination__info">Showing 21 to 40 of 128</span>
+            <button type="button" class="au-pagination__btn" aria-label="Previous page"><span class="au-ic au-ic--arrow-left" aria-hidden="true"></span></button>
+            <ul class="au-pagination__list">
+              <li><a class="au-pagination__btn" href="#/navigation">1</a></li>
+              <li><a class="au-pagination__btn" href="#/navigation" aria-current="page">2</a></li>
+              <li><a class="au-pagination__btn" href="#/navigation">3</a></li>
+              <li><span class="au-pagination__gap">&hellip;</span></li>
+              <li><a class="au-pagination__btn" href="#/navigation">7</a></li>
+            </ul>
+            <button type="button" class="au-pagination__btn" aria-label="Next page"><span class="au-ic au-ic--arrow" aria-hidden="true"></span></button>
+          </nav>
+          <div class="au-loadmore"><button type="button" class="au-btn au-btn--secondary au-btn--sm">Load more<span class="au-ic au-ic--arrow-down" aria-hidden="true"></span></button><span>20 of 128 shown</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="stepper" data-title="Stage strip (stepper)">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Stage strip</h2></div>
+    <p class="sg-block__desc">Horizontal, eight stages, selectable, joined by hairlines. Each stage is a button; state is a class (<code>is-done</code>, <code>is-active</code>, <code>is-waiting</code>, <code>is-failed</code>, <code>is-skipped</code>) and the selected stage carries <code>aria-pressed</code>. It scrolls sideways on phones.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Pipeline stages">
+        <div class="sg-demo__stage sg-demo__stage--tight">
+          <ol class="au-stepper" aria-label="Pipeline stages">
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Ingest: 12 files read, 3 skipped (unchanged)."><span class="au-step__marker"></span><span class="au-step__num">01</span><span class="au-step__label">Ingest</span><span class="au-step__meta">0.4 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Parse: 12 documents, 214 pages."><span class="au-step__marker"></span><span class="au-step__num">02</span><span class="au-step__label">Parse</span><span class="au-step__meta">1.2 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="true" data-detail="Chunk: 1,842 chunks, median 438 tokens."><span class="au-step__marker"></span><span class="au-step__num">03</span><span class="au-step__label">Chunk</span><span class="au-step__meta">0.3 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Embed: 1,842 vectors of 384 dimensions."><span class="au-step__marker"></span><span class="au-step__num">04</span><span class="au-step__label">Embed</span><span class="au-step__meta">5.8 s</span></button></li>
+            <li class="au-step is-active"><button type="button" class="au-step__btn" aria-pressed="false" aria-current="step" data-detail="Index: writing 1,842 rows, 61% done."><span class="au-step__marker"></span><span class="au-step__num">05</span><span class="au-step__label">Index</span><span class="au-step__meta">running</span></button></li>
+            <li class="au-step is-waiting"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Retrieve: waiting for the index."><span class="au-step__marker"></span><span class="au-step__num">06</span><span class="au-step__label">Retrieve</span><span class="au-step__meta">waiting</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Re-rank: not started."><span class="au-step__marker"></span><span class="au-step__num">07</span><span class="au-step__label">Re-rank</span><span class="au-step__meta">queued</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Answer: not started."><span class="au-step__marker"></span><span class="au-step__num">08</span><span class="au-step__label">Answer</span><span class="au-step__meta">queued</span></button></li>
+          </ol>
+          <p class="au-caption au-mt-3" data-sg-stage-detail aria-live="polite">Chunk: 1,842 chunks, median 438 tokens.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="menu" data-title="Dropdown menu">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Dropdown menu</h2></div>
+    <p class="sg-block__desc">A hairline box with 32px items. The active item inverts. Arrow keys move, <kbd class="au-kbd">Esc</kbd> closes and returns focus. Server-rendered pages can use a native <code>details.au-dropdown</code> with no script at all.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Menu (script) and details (no script)">
+        <div class="sg-demo__stage sg-demo__stage--row" style="min-block-size:300px;align-items:flex-start">
+          <div class="au-dropdown">
+            <button type="button" class="au-btn au-btn--secondary" aria-haspopup="menu" aria-expanded="false">Actions<span class="au-ic au-ic--chevron-down" aria-hidden="true"></span></button>
+            <div class="au-menu" role="menu" aria-label="Run actions" hidden>
+              <div class="au-menu__heading" role="presentation">Run</div>
+              <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Run duplicated."><span class="au-menu__label">Duplicate</span><span class="au-menu__shortcut">D</span></button>
+              <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Link copied."><span class="au-menu__label">Copy link</span><span class="au-menu__shortcut">L</span></button>
+              <button type="button" class="au-menu__item" role="menuitemcheckbox" aria-checked="true"><span class="au-menu__label">Pin to top</span></button>
+              <button type="button" class="au-menu__item" role="menuitem" aria-disabled="true"><span class="au-menu__label">Export (unavailable)</span></button>
+              <hr class="au-menu__sep" role="separator">
+              <button type="button" class="au-menu__item au-menu__item--danger" role="menuitem" data-sg-toast="Run deleted." data-sg-toast-kind="error"><span class="au-menu__label">Delete run</span></button>
+            </div>
+          </div>
+          <details class="au-dropdown">
+            <summary class="au-btn au-btn--secondary">Details menu<span class="au-ic au-ic--chevron-down" aria-hidden="true"></span></summary>
+            <div class="au-menu">
+              <a class="au-menu__item" href="#/navigation">Settings</a>
+              <a class="au-menu__item" href="#/navigation">Keyboard shortcuts<span class="au-menu__shortcut">?</span></a>
+              <hr class="au-menu__sep">
+              <a class="au-menu__item" href="#/navigation">Sign out</a>
+            </div>
+          </details>
+          <div class="au-dropdown">
+            <button type="button" class="au-btn au-btn--secondary au-btn--icon" aria-haspopup="menu" aria-expanded="false" aria-label="Row actions"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+            <div class="au-menu au-menu--end" role="menu" aria-label="Row actions" hidden>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Open</span></button>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Rename</span></button>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="tables" data-title="Tables" data-num="08" data-lead="Sticky header, sortable, selected row, dense">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">08 &mdash; Components</span>
+    <h1 class="sg-page__title">Tables</h1>
+    <p class="sg-page__lead">13px, 40px rows, hairline separators and a mono caps header that sticks while the body scrolls. Numbers are right-aligned and tabular. Row actions appear on hover or focus.</p>
+  </header>
+
+  <div class="sg-block" id="table" data-title="Sortable table">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Sortable table</h2></div>
+    <p class="sg-block__desc">Headers expose <code>aria-sort</code>; the sort button draws the arrow. Click a row to select it (a 2px inverse bar appears at the left). The status line below is <code>aria-live</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Runs">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap au-table-wrap--scroll" style="--au-table-max-h:320px;border:0" data-sg-selectable>
+            <table class="au-table">
+              <thead><tr>
+                <th scope="col" class="is-narrow"><span class="au-sr-only">Select</span></th>
+                <th scope="col" aria-sort="none"><button type="button" class="au-table__sort">Run</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="au-table__sort">Agent</button></th>
+                <th scope="col">Status</th>
+                <th scope="col" class="au-num" aria-sort="descending"><button type="button" class="au-table__sort">Duration</button></th>
+                <th scope="col" class="au-num" aria-sort="none"><button type="button" class="au-table__sort">Tokens</button></th>
+                <th scope="col"><span class="au-sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4821"></td><td class="au-mono">run_4821</td><td>Order status agent</td><td><span class="au-badge au-badge--running">Running</span></td><td class="au-num" data-value="9.4">9.4 s</td><td class="au-num">4,812</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr aria-selected="true"><td><input type="checkbox" class="au-check__input" aria-label="Select run_4820" checked></td><td class="au-mono">run_4820</td><td>Returns triage</td><td><span class="au-badge au-badge--waiting">Waiting</span></td><td class="au-num" data-value="6.1">6.1 s</td><td class="au-num">3,240</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4819"></td><td class="au-mono">run_4819</td><td>Order status agent</td><td><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-value="1.8">1.8 s</td><td class="au-num">1,206</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4818"></td><td class="au-mono">run_4818</td><td>Warranty lookup</td><td><span class="au-badge au-badge--failed">Failed</span></td><td class="au-num" data-value="0.9">0.9 s</td><td class="au-num">388</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4817"></td><td class="au-mono">run_4817</td><td>Returns triage</td><td><span class="au-badge au-badge--cancelled">Cancelled</span></td><td class="au-num" data-value="2.4">2.4 s</td><td class="au-num">902</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4816"></td><td class="au-mono">run_4816</td><td>Order status agent</td><td><span class="au-badge au-badge--queued">Queued</span></td><td class="au-num" data-value="0">&mdash;</td><td class="au-num">0</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                <tr><td><input type="checkbox" class="au-check__input" aria-label="Select run_4815"></td><td class="au-mono">run_4815</td><td>Warranty lookup</td><td><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-value="3.3">3.3 s</td><td class="au-num">2,114</td><td><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="au-caption au-mt-2" data-sg-sort-status aria-live="polite">Sorted by Duration, descending</p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="table-dense" data-title="Dense and wrapping">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Dense and wrapping</h2></div>
+    <p class="sg-block__desc"><code>au-table--dense</code> drops rows to 32px. Long text cells use <code>au-wrap</code> so URLs and identifiers break instead of overflowing; the wrapper scrolls horizontally when needed.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Dense table with long text">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap" style="border:0">
+            <table class="au-table au-table--dense">
+              <caption>Retrieved passages for "return window"</caption>
+              <thead><tr><th scope="col" class="au-num">#</th><th scope="col">Source</th><th scope="col">Passage</th><th scope="col" class="au-num">Score</th></tr></thead>
+              <tbody>
+                <tr><td class="au-num">1</td><td class="au-mono au-wrap">kb/returns/policy-2026.pdf#p3</td><td class="au-wrap">Items may be returned within 30 days of delivery when unworn and in original packaging, with the order number on the label.</td><td class="au-num">0.912</td></tr>
+                <tr><td class="au-num">2</td><td class="au-mono au-wrap">kb/shipping/https://northwind.example/help/returns/prepaid-labels-and-carrier-drop-off-points</td><td class="au-wrap">Prepaid labels can be printed from the order page; any carrier point accepts the parcel.</td><td class="au-num">0.871</td></tr>
+                <tr><td class="au-num">3</td><td class="au-mono au-wrap">kb/faq/exchanges.md</td><td class="au-wrap">Footwear can be exchanged once for a different size at no cost.</td><td class="au-num">0.764</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Empty table">
+        <div class="sg-demo__stage sg-demo__stage--flush"><div class="au-table-empty">No runs match these filters. Clear the filters to see all 128 runs.</div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="overlays" data-title="Overlays" data-num="09" data-lead="Tooltip, modal, drawer, toasts, command palette">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">09 &mdash; Components</span>
+    <h1 class="sg-page__title">Overlays</h1>
+    <p class="sg-page__lead">A scrim, a focus trap, <kbd class="au-kbd">Esc</kbd> to close and focus returned to the trigger. The first field is focused and the primary action sits bottom-right. Each demo has a static preview and a live trigger.</p>
+  </header>
+
+  <div class="sg-block" id="tooltip" data-title="Tooltip">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Tooltip</h2></div>
+    <p class="sg-block__desc">Inverse, mono, 250 ms delay. Shown on hover and keyboard focus. Server-rendered pages can use the attribute form with no script: <code>data-au-tip="Copy link"</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tooltips">
+        <div class="sg-demo__stage sg-demo__stage--row" style="padding-block:56px 40px">
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" data-au-tip="Copy link" aria-label="Copy link"><span class="au-ic au-ic--copy" aria-hidden="true"></span></button>
+          <button type="button" class="au-btn au-btn--secondary" data-au-tip="Runs the agent with the sample input">Run sample</button>
+          <button type="button" class="au-btn au-btn--secondary au-btn--icon" data-au-tip="More below" data-au-tip-pos="bottom" aria-label="More"><span class="au-ic au-ic--dots" aria-hidden="true"></span></button>
+          <span class="au-tooltip" role="tooltip" style="position:static">Static tooltip: Cancel run</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="modal" data-title="Modal">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Modal</h2></div>
+    <p class="sg-block__desc">Destructive actions require typing the name or a second click, and always name what will be deleted.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Confirm destructive action">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay">
+            <div class="au-modal" id="sg-modal-preview" role="presentation">
+              <div class="au-modal__dialog au-modal__dialog--sm" role="alertdialog" aria-modal="true" aria-labelledby="sg-m-title" aria-describedby="sg-m-desc">
+                <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Delete agent</span><h2 class="au-modal__title" id="sg-m-title">Delete &ldquo;Returns triage&rdquo;?</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+                <div class="au-modal__body"><p id="sg-m-desc" class="au-text-sm">This removes the agent, its 14 versions and its run history. It cannot be undone.</p>
+                  <div class="au-field au-mt-4"><label class="au-field__label" for="sg-m-confirm">Type Returns triage to confirm</label><input id="sg-m-confirm" class="au-input" autocomplete="off" data-sg-confirm-name="Returns triage"></div></div>
+                <div class="au-modal__footer"><button type="button" class="au-btn au-btn--ghost" data-sg-close>Cancel</button><button type="button" class="au-btn au-btn--danger" data-sg-confirm-button disabled>Delete agent</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-clone="sg-modal-preview">Open it live</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="drawer" data-title="Drawer">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Drawer</h2></div>
+    <p class="sg-block__desc">A panel that slides in from the edge for details that should not lose the page behind them.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Run details drawer">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay">
+            <div class="au-drawer" id="sg-drawer-preview">
+              <aside class="au-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="sg-d-title">
+                <div class="au-drawer__header"><div class="au-drawer__titles"><span class="au-eyebrow">Run</span><h2 class="au-drawer__title" id="sg-d-title">run_4821</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-drawer__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+                <div class="au-drawer__body"><dl class="au-kv"><div><dt>Agent</dt><dd>Order status agent</dd></div><div><dt>Status</dt><dd><span class="au-badge au-badge--running">Running</span></dd></div><div><dt>Started</dt><dd class="au-num">09:41:07</dd></div></dl></div>
+                <div class="au-drawer__footer"><button type="button" class="au-btn au-btn--secondary" data-sg-close>Close</button><button type="button" class="au-btn au-btn--primary">Open full run</button></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-clone="sg-drawer-preview">Open it live</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="toast" data-title="Toasts">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Toasts</h2></div>
+    <p class="sg-block__desc">Bottom-left stack, hairline box, an Undo link when reversible and a 6 second auto-dismiss (never for errors). The region is <code>aria-live="polite"</code>; errors use <code>role="alert"</code> and are inverse.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Toast stack">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-static-overlay" style="block-size:200px;background:var(--au-bg)">
+            <div class="au-toasts" style="position:absolute;inset-inline-start:12px;inset-block-end:12px">
+              <div class="au-toast" role="status" style="animation:none"><div class="au-toast__body"><span class="au-toast__msg">Agent saved.</span></div><div class="au-toast__actions"><button type="button" class="au-toast__action">Undo</button><button type="button" class="au-toast__close" aria-label="Dismiss"></button></div><span class="au-toast__timer" style="--au-toast-ms:6000ms;animation:none;transform:scaleX(0.6)"></span></div>
+              <div class="au-toast au-toast--error" role="alert" style="animation:none"><div class="au-toast__body"><span class="au-toast__title">Run failed</span><span class="au-toast__msg">The order service did not respond within 10 s.</span></div><div class="au-toast__actions"><button type="button" class="au-toast__close" aria-label="Dismiss"></button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-toast="Agent saved.">Show a toast</button><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-toast="The order service did not respond within 10 s." data-sg-toast-kind="error">Show an error</button></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="palette" data-title="Command palette">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Command palette</h2></div>
+    <p class="sg-block__desc">Press <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span> anywhere to jump to pages and run actions. The selected row is inverted; arrow keys move, <kbd class="au-kbd">Enter</kbd> runs, <kbd class="au-kbd">Esc</kbd> closes.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Command palette">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="sg-static-overlay" style="block-size:380px">
+            <div class="au-cmdk" style="padding-top:28px">
+              <div class="au-cmdk__panel" role="dialog" aria-label="Command palette">
+                <div class="au-cmdk__bar"><span class="au-cmdk__prompt" aria-hidden="true"></span><input class="au-cmdk__input" placeholder="Jump to a page or run an action" value="ret" aria-label="Command"></div>
+                <ul class="au-cmdk__list" role="listbox" aria-label="Results">
+                  <li class="au-cmdk__group" role="presentation">Pages</li>
+                  <li class="au-cmdk__item" role="option" aria-selected="true"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Returns triage</span><span class="au-cmdk__item-hint">Agent</span></span><span class="au-cmdk__item-end"><span class="au-cmdk__arrow"></span></span></li>
+                  <li class="au-cmdk__item" role="option" aria-selected="false"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Retrieval settings</span><span class="au-cmdk__item-hint">Settings</span></span><span class="au-cmdk__item-end"><span class="au-cmdk__arrow"></span></span></li>
+                  <li class="au-cmdk__group" role="presentation">Actions</li>
+                  <li class="au-cmdk__item" role="option" aria-selected="false"><span class="au-cmdk__item-main"><span class="au-cmdk__item-title">Retry last failed run</span></span><span class="au-cmdk__item-end"><kbd class="au-kbd">R</kbd></span></li>
+                </ul>
+                <div class="au-cmdk__footer"><span><kbd class="au-kbd">&uarr;</kbd><kbd class="au-kbd">&darr;</kbd> navigate</span><span><kbd class="au-kbd">Enter</kbd> open</span><span><kbd class="au-kbd">Esc</kbd> close</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo__foot"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-open-palette>Open it live</button></div>
+      </figure>
+      <figure class="sg-demo" data-title="Shortcut sheet">
+        <div class="sg-demo__stage">
+          <div class="au-shortcuts">
+            <div class="au-shortcuts__row"><span>Command palette</span><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span></div>
+            <div class="au-shortcuts__row"><span>Focus search</span><kbd class="au-kbd">/</kbd></div>
+            <div class="au-shortcuts__row"><span>Show shortcuts</span><kbd class="au-kbd">?</kbd></div>
+            <div class="au-shortcuts__row"><span>Toggle theme</span><kbd class="au-kbd">T</kbd></div>
+            <div class="au-shortcuts__row"><span>Close overlay</span><kbd class="au-kbd">Esc</kbd></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="feedback" data-title="Feedback" data-num="10" data-lead="Banner, empty state, skeleton, progress, timeline">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">10 &mdash; Components</span>
+    <h1 class="sg-page__title">Feedback</h1>
+    <p class="sg-page__lead">Respond within 100 ms. Skeletons instead of spinners where the shape is known, an inverse banner for things that need attention, and empty states that always name the next step.</p>
+  </header>
+
+  <div class="sg-block" id="banner" data-title="Banner and inline alert">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Banner and inline alert</h2></div>
+    <p class="sg-block__desc">The default banner is an inverse block with a <code>!</code>. Quieter bordered variants carry an <code>i</code> or a check.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Banners">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <div class="au-banner" role="alert"><div class="au-banner__body"><span class="au-banner__title">3 runs are waiting for your approval</span><span class="au-banner__text">The oldest has been waiting 2 hours.</span><div class="au-banner__actions"><a class="au-action" href="#/feedback">Review approvals</a></div></div><button type="button" class="au-banner__close" aria-label="Dismiss"></button></div>
+          <div class="au-banner au-banner--hatch" role="alert"><div class="au-banner__body"><span class="au-banner__title">The index is unavailable</span><span class="au-banner__text">Search is paused. Retrying in 30 s.</span></div></div>
+          <div class="au-banner au-banner--note" role="status"><div class="au-banner__body"><span class="au-banner__title">Draft saved</span><span class="au-banner__text">Publish when you are ready; nothing changes for users until then.</span></div></div>
+          <div class="au-banner au-banner--success" role="status"><div class="au-banner__body"><span class="au-banner__title">Collection indexed</span><span class="au-banner__text">1,842 chunks are searchable.</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="empty" data-title="Empty state">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Empty state</h2></div>
+    <p class="sg-block__desc">Names the next step and offers it as a button, with suggestions as list rows. The halftone replaces an illustration.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Empty state with halftone">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-empty" style="border:0">
+            <div class="au-empty__body">
+              <span class="au-empty__eyebrow">Collections</span>
+              <h2 class="au-empty__title">No collections yet</h2>
+              <p class="au-empty__desc">A collection groups the documents an assistant can search. Add your first files to start answering questions from them.</p>
+              <div class="au-empty__actions"><button type="button" class="au-btn au-btn--primary">Create a collection</button><button type="button" class="au-btn au-btn--ghost">Read the guide</button></div>
+            </div>
+            <div class="au-empty__art"><canvas data-au-halftone data-variant="field" data-cell="8" data-seed="12"></canvas></div>
+            <div class="au-empty__suggestions au-list">
+              <a class="au-list-row" href="#/feedback"><span class="au-list-row__main"><span class="au-list-row__title">Upload PDFs and Markdown</span><span class="au-list-row__desc">Drag files in or pick them from disk.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+              <a class="au-list-row" href="#/feedback"><span class="au-list-row__main"><span class="au-list-row__title">Start from a sample collection</span><span class="au-list-row__desc">Northwind Outfitters help articles, ready to query.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Compact empty state">
+        <div class="sg-demo__stage">
+          <div class="au-empty au-empty--compact"><div class="au-empty__body"><h2 class="au-empty__title" style="font-size:22px">No approvals waiting</h2><p class="au-empty__desc">New requests appear here the moment an agent asks for a decision.</p></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="skeleton" data-title="Skeleton">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Skeleton</h2></div>
+    <p class="sg-block__desc">Diagonal hatch lines at 8% opacity that drift slowly; under reduced motion they stand still.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Skeletons">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-skeleton-stack" aria-busy="true"><span class="au-skeleton au-skeleton--title"></span><span class="au-skeleton au-skeleton--text"></span><span class="au-skeleton au-skeleton--text au-skeleton--w-75"></span><span class="au-skeleton au-skeleton--text au-skeleton--w-50"></span></div>
+          <div class="au-skeleton-stack" aria-busy="true"><span class="au-skeleton au-skeleton--row"></span><span class="au-skeleton au-skeleton--row"></span><span class="au-skeleton au-skeleton--row"></span></div>
+          <span class="au-skeleton au-skeleton--block" aria-busy="true"></span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="progress" data-title="Progress">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Progress</h2></div>
+    <p class="sg-block__desc">A hatch-filled bar. Set <code>--au-progress</code> to the percentage; add <code>au-progress--active</code> to animate the hatch, or <code>--indeterminate</code> when the length is unknown.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Progress bars">
+        <div class="sg-demo__stage sg-demo__stage--col" style="align-items:stretch">
+          <div class="au-progress au-progress--active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Indexing" style="--au-progress:62%"><div class="au-progress__head"><span>Indexing</span><span class="au-num">62%</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+          <div class="au-progress au-progress--solid au-progress--sm" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Upload" style="--au-progress:100%"><div class="au-progress__head"><span>Upload</span><span class="au-num">100%</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+          <div class="au-progress au-progress--indeterminate" role="progressbar" aria-label="Waiting for a result"><div class="au-progress__head"><span>Waiting for a result</span></div><div class="au-progress__track"><div class="au-progress__bar"></div></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="timeline" data-title="Timeline">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Timeline</h2></div>
+    <p class="sg-block__desc">A vertical list of run events with square markers whose fill, hatch or dash repeats the status vocabulary.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Run events">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <ol class="au-timeline">
+            <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07.120</span><span class="au-timeline__title">Run started</span></div><p class="au-timeline__body">Input: &ldquo;Where is order NW-20931?&rdquo;</p></li>
+            <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07.940</span><span class="au-timeline__title">Tool call: lookup_order</span></div><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--succeeded">Succeeded</span><span class="au-tag">210 ms</span></div></li>
+            <li class="au-timeline__item au-timeline__item--waiting"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:08.300</span><span class="au-timeline__title">Approval requested</span></div><p class="au-timeline__body">Refund of 42.00 needs a decision.</p><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></div></li>
+            <li class="au-timeline__item au-timeline__item--running"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:09.002</span><span class="au-timeline__title">Drafting reply</span></div><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--running">Running</span></div></li>
+            <li class="au-timeline__item au-timeline__item--failed"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:10.511</span><span class="au-timeline__title">Tool call: send_email</span></div><p class="au-timeline__body">Timed out after 10 s.</p><div class="au-timeline__meta"><span class="au-badge au-badge--sm au-badge--failed">Failed</span></div></li>
+            <li class="au-timeline__item au-timeline__item--queued"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">pending</span><span class="au-timeline__title">Close the ticket</span></div></li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="code" data-title="Code" data-num="11" data-lead="Code block, syntax classes, JSON viewer">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">11 &mdash; Components</span>
+    <h1 class="sg-page__title">Code</h1>
+    <p class="sg-page__lead">Syntax is monochrome: keys bold, strings regular, numbers underlined, comments italic. Weight and style do the work that colour usually does.</p>
+  </header>
+
+  <div class="sg-block" id="code-block" data-title="Code block">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Code block</h2></div>
+    <p class="sg-block__desc">A <code>--au-surface-2</code> box, mono 12.5px, a copy button and optional line numbers (<code>au-code--lines</code> with an <code>au-code__line</code> per line).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="YAML with line numbers">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-code au-code--lines" style="border:0">
+            <div class="au-code__bar"><span class="au-code__name">agent.yaml</span><button type="button" class="au-code__copy"><span>Copy</span></button></div>
+<pre class="au-code__pre"><code><span class="au-code__line"><span class="au-tok-com"># Order status agent</span></span>
+<span class="au-code__line"><span class="au-tok-key">name</span><span class="au-tok-punct">:</span> <span class="au-tok-str">order_status</span></span>
+<span class="au-code__line"><span class="au-tok-key">model</span><span class="au-tok-punct">:</span> <span class="au-tok-str">northwind-small</span></span>
+<span class="au-code__line"><span class="au-tok-key">temperature</span><span class="au-tok-punct">:</span> <span class="au-tok-num">0.2</span></span>
+<span class="au-code__line"><span class="au-tok-key">approval</span><span class="au-tok-punct">:</span> <span class="au-tok-bool">true</span></span>
+<span class="au-code__line"><span class="au-tok-key">tools</span><span class="au-tok-punct">:</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-str">lookup_order</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-str">send_email</span></span></code></pre>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="JSON, no bar">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-code au-code--float" style="border:0"><button type="button" class="au-code__copy"><span>Copy</span></button>
+<pre class="au-code__pre"><code><span class="au-tok-punct">{</span>
+  <span class="au-tok-key">"order_id"</span><span class="au-tok-punct">:</span> <span class="au-tok-str">"NW-20931"</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"total"</span><span class="au-tok-punct">:</span> <span class="au-tok-num">128.5</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"gift"</span><span class="au-tok-punct">:</span> <span class="au-tok-bool">false</span><span class="au-tok-punct">,</span>
+  <span class="au-tok-key">"note"</span><span class="au-tok-punct">:</span> <span class="au-tok-null">null</span>
+<span class="au-tok-punct">}</span></code></pre>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="syntax" data-title="Syntax classes">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Syntax classes</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Token vocabulary">
+        <div class="sg-demo__stage sg-demo__stage--row" style="font-family:var(--au-font-mono);font-size:13px">
+          <span class="au-tok-key">au-tok-key</span><span class="au-tok-str">au-tok-str</span><span class="au-tok-num">au-tok-num</span><span class="au-tok-bool">au-tok-bool</span><span class="au-tok-kw">au-tok-kw</span><span class="au-tok-fn">au-tok-fn</span><span class="au-tok-com">au-tok-com</span><span class="au-tok-punct">au-tok-punct</span><span class="au-tok-err">au-tok-err</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="json" data-title="JSON viewer">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">JSON viewer</h2></div>
+    <p class="sg-block__desc">Collapsible, monochrome. Toggles are buttons with <code>aria-expanded</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tool call payload">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="au-json">
+            <ul>
+              <li><div class="au-json__row"><button type="button" class="au-json__toggle" aria-expanded="true" aria-label="Toggle response"></button><span class="au-json__key">response</span><span class="au-tok-punct">:</span><span class="au-json__summary" hidden>{ 3 keys }</span></div>
+                <ul>
+                  <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">status</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"in_transit"</span></div></li>
+                  <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">eta_days</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-num">2</span></div></li>
+                  <li><div class="au-json__row"><button type="button" class="au-json__toggle" aria-expanded="true" aria-label="Toggle events"></button><span class="au-json__key">events</span><span class="au-tok-punct">:</span><span class="au-json__summary" hidden>[ 2 items ]</span></div>
+                    <ul>
+                      <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-tok-num">0</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"Picked up in Leeds"</span></div></li>
+                      <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-tok-num">1</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-str">"Arrived at the depot"</span></div></li>
+                    </ul></li>
+                </ul></li>
+              <li><div class="au-json__row"><span class="au-json__spacer"></span><span class="au-json__key">cached</span><span class="au-tok-punct">:</span><span class="au-json__value au-tok-bool">false</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="console" data-title="Console parts" data-num="12" data-lead="Node cards, file tree, dropzone, editor frame">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">12 &mdash; Components</span>
+    <h1 class="sg-page__title">Console parts</h1>
+    <p class="sg-page__lead">Pieces for workflow editors and file-heavy consoles. Node types are told apart by glyph and border style, never by colour.</p>
+  </header>
+
+  <div class="sg-block" id="node-card" data-title="Node card">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Node card</h2></div>
+    <p class="sg-block__desc">Six types: <strong>llm</strong> (solid border, spark glyph), <strong>agent</strong> (double border, diamond), <strong>tool</strong> (dashed border), <strong>branch</strong> (dotted border, fork), <strong>approval</strong> (thick border with an inverse header, boxed check) and <strong>end</strong> (inverse fill). Handles are square slots on the edge; selection is a 2px outline and an executing node pulses (still, but outlined, under reduced motion).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="The six node types">
+        <div class="sg-demo__stage sg-demo__stage--grid" style="grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:32px 28px;padding:36px 32px">
+          <div class="au-node au-node--llm"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span><span class="au-badge au-badge--sm au-badge--succeeded au-node__status">Done</span></div><div class="au-node__body"><span class="au-node__title">Classify request</span><span class="au-node__sub">northwind-small</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--agent"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-agent" aria-hidden="true"></span><span class="au-node__type">Agent</span><span class="au-badge au-badge--sm au-badge--queued au-node__status">Queued</span></div><div class="au-node__body"><span class="au-node__title">Order specialist</span><span class="au-node__sub">3 tools &middot; max 6 steps</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--tool"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-tool" aria-hidden="true"></span><span class="au-node__type">Tool</span></div><div class="au-node__body"><span class="au-node__title">lookup_order</span><span class="au-node__sub">GET /v1/orders/{id}</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--branch"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-branch" aria-hidden="true"></span><span class="au-node__type">Branch</span></div><div class="au-node__body"><span class="au-node__title">Refund over 50?</span><span class="au-node__sub">order.total &gt; 50</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--approval is-selected"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-approval" aria-hidden="true"></span><span class="au-node__type">Approval</span><span class="au-badge au-badge--sm au-badge--waiting au-node__status">Waiting</span></div><div class="au-node__body"><span class="au-node__title">Manager sign-off</span><span class="au-node__sub">Selected node</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span><span class="au-handle au-handle--out"></span></div></div>
+          <div class="au-node au-node--end"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-end" aria-hidden="true"></span><span class="au-node__type">End</span></div><div class="au-node__body"><span class="au-node__title">Send reply</span><span class="au-node__sub">Final output</span></div><div class="au-node__handles"><span class="au-handle au-handle--in"></span></div></div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Executing and error">
+        <div class="sg-demo__stage sg-demo__stage--row" style="gap:40px;padding:40px 32px">
+          <div class="au-node au-node--llm is-executing"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span><span class="au-badge au-badge--sm au-badge--running au-node__status">Running</span></div><div class="au-node__body"><span class="au-node__title">Draft reply</span><span class="au-node__sub">Pulsing outline</span></div></div>
+          <div class="au-node au-node--tool is-error"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-tool" aria-hidden="true"></span><span class="au-node__type">Tool</span><span class="au-badge au-badge--sm au-badge--failed au-node__status">Failed</span></div><div class="au-node__body"><span class="au-node__title">send_email</span><span class="au-node__sub">Timed out after 10 s</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="file-tree" data-title="File tree">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">File tree</h2></div>
+    <p class="sg-block__desc">Nested, expandable and keyboard navigable: <kbd class="au-kbd">&uarr;</kbd><kbd class="au-kbd">&darr;</kbd> move, <kbd class="au-kbd">&rarr;</kbd> expands or enters, <kbd class="au-kbd">&larr;</kbd> collapses or goes to the parent, <kbd class="au-kbd">Home</kbd> and <kbd class="au-kbd">End</kbd> jump.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Project files">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <ul class="au-tree sg-w-sm" role="tree" aria-label="Project files">
+            <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0" style="--au-level:0"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">order_status</span></div>
+              <ul role="group">
+                <li role="treeitem" aria-selected="true" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">agent.yaml</span><span class="au-tree__meta">1.2 KB</span></div></li>
+                <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">tools</span></div>
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">lookup_order.json</span><span class="au-tree__meta">0.6 KB</span></div></li>
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">send_email.json</span><span class="au-tree__meta">0.9 KB</span></div></li>
+                  </ul></li>
+                <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" style="--au-level:1"><div class="au-tree__row"><span class="au-tree__twisty"></span><span class="au-tree__icon au-tree__icon--folder"></span><span class="au-tree__label">prompts</span></div><ul role="group" hidden>
+                    <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:2"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">system.md</span></div></li></ul></li>
+              </ul></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" style="--au-level:0"><div class="au-tree__row"><span class="au-tree__twisty au-tree__twisty--none"></span><span class="au-tree__icon"></span><span class="au-tree__label">README.md</span></div></li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="dropzone" data-title="Dropzone">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Dropzone</h2></div>
+    <p class="sg-block__desc">Drag and drop plus a button, with size and extension validation and per-file progress. Drag a file over it to see the hatch.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Dropzone with files">
+        <div class="sg-demo__stage">
+          <div class="sg-w-md">
+            <div class="au-dropzone" tabindex="-1"><span class="au-dropzone__title">Drop files here</span><span class="au-dropzone__hint">PDF, Markdown or text, up to 20 MB each</span><label class="au-btn au-btn--secondary au-mt-2" style="cursor:pointer">Choose files<input type="file" multiple class="au-sr-only"></label></div>
+            <ul class="au-dropzone__list">
+              <li class="au-file"><span class="au-file__name">returns-policy-2026.pdf</span><span class="au-file__size">2.4 MB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove returns-policy-2026.pdf"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button><div class="au-progress au-progress--sm au-progress--active au-file__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="Uploading returns-policy-2026.pdf" style="--au-progress:64%"><div class="au-progress__track"><div class="au-progress__bar"></div></div></div></li>
+              <li class="au-file"><span class="au-file__name">shipping.md</span><span class="au-file__size">18 KB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove shipping.md"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></li>
+              <li class="au-file"><span class="au-file__name">catalog.xlsx</span><span class="au-file__size">1.1 MB</span><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm" aria-label="Remove catalog.xlsx"><span class="au-ic au-ic--cross" aria-hidden="true"></span></button><div class="au-field__error au-file__error" role="alert">.xlsx files are not supported.</div></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="editor" data-title="Editor frame">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Editor frame</h2></div>
+    <p class="sg-block__desc">The React <code>CodeEditor</code> mounts CodeMirror 6 inside <code>au-editor</code> with a monochrome theme in both modes, line numbers and lint markers. This static page shows the frame only.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Editor frame (static)">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-editor" style="border:0">
+            <div class="au-editor__bar"><span>workflow.yaml</span><span class="au-editor__status"><span class="au-badge au-badge--sm au-badge--succeeded">Valid</span><span>Ln 6, Col 14</span></span></div>
+            <div class="au-code au-code--lines" style="border:0;background:transparent"><pre class="au-code__pre"><code><span class="au-code__line"><span class="au-tok-key">steps</span><span class="au-tok-punct">:</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-key">id</span><span class="au-tok-punct">:</span> <span class="au-tok-str">classify</span></span>
+<span class="au-code__line">    <span class="au-tok-key">type</span><span class="au-tok-punct">:</span> <span class="au-tok-str">llm</span></span>
+<span class="au-code__line">  <span class="au-tok-punct">-</span> <span class="au-tok-key">id</span><span class="au-tok-punct">:</span> <span class="au-tok-str">lookup</span></span>
+<span class="au-code__line">    <span class="au-tok-key">type</span><span class="au-tok-punct">:</span> <span class="au-tok-str">tool</span></span>
+<span class="au-code__line is-marked">    <span class="au-tok-key">retries</span><span class="au-tok-punct">:</span> <span class="au-tok-num">3</span> <span class="au-tok-com"># marked line</span></span></code></pre></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sg-page" data-page="motion" data-title="Motion" data-num="13" data-lead="Gestures, durations, reduced motion">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">13 &mdash; Foundations</span>
+    <h1 class="sg-page__title">Motion</h1>
+    <p class="sg-page__lead">Motion is only an answer to a gesture: 120 to 160 ms, ease-out. Arrows nudge 3px, rows lighten, panels slide. Nothing loops except a slow pulse on live status and the halftone drift, and both stop under <code>prefers-reduced-motion</code>.</p>
+  </header>
+
+  <div class="sg-block" id="tokens-motion" data-title="Durations and easing">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Durations and easing</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Motion tokens">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <div class="au-table-wrap au-table-wrap--flat" style="border:0"><table class="au-table au-table--dense">
+            <thead><tr><th scope="col">Token</th><th scope="col" class="au-num">Value</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td class="au-mono">--au-dur-fast</td><td class="au-num">120 ms</td><td>Tooltips, checkbox ticks, tree twisties</td></tr>
+              <tr><td class="au-mono">--au-dur</td><td class="au-num">140 ms</td><td>Hover colour, arrow nudge, menus, tabs</td></tr>
+              <tr><td class="au-mono">--au-dur-slow</td><td class="au-num">160 ms</td><td>Panels, drawers, toasts, progress width</td></tr>
+              <tr><td class="au-mono">--au-ease</td><td class="au-num au-mono">cubic-bezier(.2,.7,.2,1)</td><td>Everything (ease-out)</td></tr>
+              <tr><td class="au-mono">au-pulse</td><td class="au-num">2.2 s</td><td>Running dot (slow, opacity only)</td></tr>
+              <tr><td class="au-mono">halftone</td><td class="au-num">12 fps cap</td><td>Hero and empty-state drift; paused off screen</td></tr>
+            </tbody></table></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="gestures" data-title="Gestures">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Gestures</h2></div>
+    <p class="sg-block__desc">Hover, focus and press the examples. Turn on <em>Reduce motion</em> in your operating system to see every transition collapse to an instant change.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Answers to a gesture">
+        <div class="sg-demo__stage sg-demo__stage--surface">
+          <div class="sg-motion-grid">
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Arrow nudge</span><div class="sg-motion-cell__demo"><button type="button" class="au-btn au-btn--primary">Hover me</button></div><span class="sg-motion-cell__note">The arrow moves 3px on hover or focus, 140 ms.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Row lightens</span><div class="sg-motion-cell__demo" style="align-items:stretch;flex-direction:column"><div class="au-list" style="inline-size:100%"><a class="au-list-row" href="#/motion"><span class="au-list-row__main"><span class="au-list-row__title">Hover this row</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a></div></div><span class="sg-motion-cell__note">Surface step plus the arrow nudge.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Panel slides</span><div class="sg-motion-cell__demo" style="flex-direction:column;align-items:stretch;gap:12px"><div class="sg-slide-demo" id="sg-slide"><div class="sg-slide-demo__panel">Panel</div></div><button type="button" class="au-btn au-btn--secondary au-btn--sm" onclick="document.getElementById('sg-slide').classList.toggle('is-open')">Toggle panel</button></div><span class="sg-motion-cell__note">160 ms ease-out; drawers and menus use the same curve.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Live status</span><div class="sg-motion-cell__demo" style="gap:12px;flex-wrap:wrap"><span class="au-badge au-badge--running">Running</span><span class="au-badge au-badge--queued">Queued</span></div><span class="sg-motion-cell__note">Only the filled dot pulses, slowly. State is also in the text.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Loading</span><div class="sg-motion-cell__demo" style="flex-direction:column;align-items:stretch;gap:12px"><button type="button" class="au-btn au-btn--primary is-loading" aria-busy="true">Publishing</button><span class="au-skeleton au-skeleton--text"></span></div><span class="sg-motion-cell__note">Hatch drifts inside the button and the skeleton; still when reduced.</span></div>
+            <div class="sg-motion-cell"><span class="sg-motion-cell__name">Executing node</span><div class="sg-motion-cell__demo"><div class="au-node au-node--llm is-executing" style="inline-size:200px"><div class="au-node__head"><span class="au-node__glyph au-ic au-ic--node-llm" aria-hidden="true"></span><span class="au-node__type">LLM</span></div><div class="au-node__body"><span class="au-node__title">Draft reply</span></div></div></div><span class="sg-motion-cell__note">The outline breathes; reduced motion keeps a steady outline.</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="halftone-motion" data-title="Halftone drift">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Halftone drift</h2></div>
+    <p class="sg-block__desc">Capped at 12 frames per second, paused when off screen or the tab is hidden, drawn once when reduced motion is requested. <code>data-speed="0"</code> keeps it still.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Speeds (0, 1, 3)">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="0" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 0</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="1" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 1</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:160px"><canvas data-au-halftone data-variant="field" data-speed="3" data-seed="21"></canvas></div><figcaption class="au-figcaption">speed 3</figcaption></figure>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <footer class="au-footer">
+    <div class="au-container au-footer__inner">
+      <span>Atliq UI 1.0.0 &middot; black and white, on purpose</span>
+      <span>Fonts: Instrument Serif, Space Mono, Inter (SIL OFL 1.1)</span>
+    </div>
+  </footer>
+
+  <div class="au-modal" id="sg-shortcuts" data-sg-live hidden>
+    <div class="au-modal__dialog au-modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="sg-sc-title">
+      <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Keyboard</span><h2 class="au-modal__title" id="sg-sc-title">Shortcuts</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+      <div class="au-modal__body">
+        <div class="au-shortcuts__row"><span>Command palette</span><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span></div>
+        <div class="au-shortcuts__row"><span>Show this sheet</span><kbd class="au-kbd">?</kbd></div>
+        <div class="au-shortcuts__row"><span>Toggle theme</span><kbd class="au-kbd">T</kbd></div>
+        <div class="au-shortcuts__row"><span>Close overlay</span><kbd class="au-kbd">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+  <div id="sg-toasts" class="au-toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <script src="../dist/css/halftone.js"></script>
+  <script src="sg-behaviors.js"></script>
+  <script src="styleguide.js"></script>
+</body>
+</html>

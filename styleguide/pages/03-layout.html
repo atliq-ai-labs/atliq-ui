@@ -1,0 +1,186 @@
+<section class="sg-page" data-page="layout" data-title="Layout" data-num="03" data-lead="Top bar, page header, grid, panels, stats, rows">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">03 &mdash; Components</span>
+    <h1 class="sg-page__title">Layout</h1>
+    <p class="sg-page__lead">Every screen answers two questions: where am I, and what can I do next. Top bar, page header, then boxed panels on a 12-column grid.</p>
+  </header>
+
+  <div class="sg-block" id="topbar" data-title="Top bar and side label">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Top bar and side label</h2></div>
+    <p class="sg-block__desc">48px, hairline below, sticky. The mark and wordmark, primary navigation as mono links (the active one has a 1px underline at a 2px offset), then the theme dot, a palette hint and the account menu. The side label is the vertical caption on this page's left edge (wide screens only).</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Top bar">
+        <div class="sg-demo__stage sg-demo__stage--flush">
+          <header class="au-topbar" style="position:static">
+            <div class="au-topbar__inner">
+              <a class="au-topbar__brand" href="#/layout"><span class="au-mark" aria-hidden="true"></span><span class="au-topbar__wordmark">Atliq AI</span><span class="au-topbar__product">AgentBuilder</span></a>
+              <nav class="au-topbar__nav" aria-label="Primary">
+                <a class="au-topbar__link" href="#/layout" aria-current="page"><span>Agents</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Runs</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Approvals</span></a>
+                <a class="au-topbar__link" href="#/layout"><span>Tools</span></a>
+              </nav>
+              <div class="au-topbar__actions">
+                <button type="button" class="au-topbar__cmd"><span class="au-hide-sm">Search</span><kbd class="au-kbd">Ctrl K</kbd></button>
+                <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+                <button type="button" class="au-avatar" aria-label="Account menu">NW</button>
+              </div>
+            </div>
+          </header>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="page-header" data-title="Page header">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Page header</h2></div>
+    <p class="sg-block__desc">Mono eyebrow with a section number, a 44px italic serif title (a second line in <code>--au-fg-3</code> is allowed), a one-line description and the primary action, right-aligned on desktop and below on phones.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Page header">
+        <div class="sg-demo__stage">
+          <div class="au-page-header" style="padding-block:0">
+            <div class="au-page-header__main">
+              <span class="au-page-header__eyebrow">01 &mdash; Agents</span>
+              <h1 class="au-page-header__title">Agents<span class="au-page-header__title-2">and what they did today.</span></h1>
+              <p class="au-page-header__desc">Build, test and publish agents. Each one is a workflow of models, tools and approvals.</p>
+            </div>
+            <div class="au-page-header__actions"><button type="button" class="au-btn au-btn--secondary">Import</button><button type="button" class="au-btn au-btn--primary">New agent</button></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="section-header" data-title="Section header">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Section header</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Numbered section">
+        <div class="sg-demo__stage">
+          <div class="au-section" style="padding-top:0">
+            <div class="au-section__head"><span class="au-section__num">02</span><h2 class="au-section__title">Recent runs</h2><span class="au-section__aside">24 in the last hour</span></div>
+            <p class="au-text-sm au-secondary">Section content starts below the rule.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="grid" data-title="Grid">
+    <div class="sg-block__head"><span class="sg-block__num">04</span><h2 class="sg-block__title">Grid</h2></div>
+    <p class="sg-block__desc"><code>au-grid</code> is 12 columns with 24px gaps; <code>au-col-N</code> spans N columns from 900px up and everything stacks below. <code>au-split</code> is a main column plus a 360px aside.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="12-column grid">
+        <div class="sg-demo__stage">
+          <div class="au-grid">
+            <div class="au-col-8 au-surface au-border au-p-4 au-text-sm">au-col-8</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+            <div class="au-col-4 au-surface au-border au-p-4 au-text-sm">au-col-4</div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="panel" data-title="Panel with caption">
+    <div class="sg-block__head"><span class="sg-block__num">05</span><h2 class="sg-block__title">Panel with caption</h2></div>
+    <p class="sg-block__desc">A 1px <code>--au-line-strong</code> border, <code>--au-surface</code> background and a mono caption row (<em>Fig. 3. Run timeline</em>) with optional right-aligned actions. Panels never nest more than one level.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Panels">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <section class="au-panel">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 3.</span><span class="au-panel__title">Run timeline</span><span class="au-panel__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Expand</button></span></div>
+            <div class="au-panel__body"><p class="au-text-sm au-secondary">Boxed content with a numbered caption, like a figure in a paper.</p></div>
+            <div class="au-panel__footer"><span>12 events</span><span class="au-grow"></span><span>1.82 s</span></div>
+          </section>
+          <section class="au-panel au-panel--inverse">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 4.</span><span class="au-panel__title">Inverse panel</span></div>
+            <div class="au-panel__body"><p class="au-text-sm">White on black (or the reverse) for the one thing that must be seen.</p></div>
+          </section>
+          <section class="au-panel au-panel--dashed">
+            <div class="au-panel__caption"><span class="au-panel__fig">Fig. 5.</span><span class="au-panel__title">Placeholder panel</span></div>
+            <div class="au-panel__body"><p class="au-text-sm au-secondary">Dashed borders mark drop targets and empty slots.</p></div>
+          </section>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="stat-grid" data-title="Stat grid and metric">
+    <div class="sg-block__head"><span class="sg-block__num">06</span><h2 class="sg-block__title">Stat grid and metric</h2></div>
+    <p class="sg-block__desc">A mono caps label above a 28px serif value (or mono for ids), one hairline between cells. No deltas or diff arrows.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Stat grid">
+        <div class="sg-demo__stage">
+          <div class="au-stat-grid">
+            <div class="au-stat"><span class="au-stat__label">Runs today</span><span class="au-stat__value">1,284</span><span class="au-stat__note">since 00:00 UTC</span></div>
+            <div class="au-stat"><span class="au-stat__label">Median latency</span><span class="au-stat__value">1.82<span class="au-stat__unit">s</span></span><span class="au-stat__note">p95 4.10 s</span></div>
+            <div class="au-stat"><span class="au-stat__label">Success rate</span><span class="au-stat__value">98.4<span class="au-stat__unit">%</span></span><span class="au-stat__note">20 failed</span></div>
+            <div class="au-stat"><span class="au-stat__label">Latest run</span><span class="au-stat__value au-stat__value--mono">run_4821</span><span class="au-stat__note">2 minutes ago</span></div>
+          </div>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Boxed stat grid and standalone metric">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <div class="au-stat-grid au-stat-grid--boxed au-stat-grid--sm">
+            <div class="au-stat"><span class="au-stat__label">Footprint</span><span class="au-stat__value">3,500<span class="au-stat__unit">sq ft</span></span></div>
+            <div class="au-stat"><span class="au-stat__label">Stores</span><span class="au-stat__value">42</span></div>
+          </div>
+          <div class="au-metric"><span class="au-stat__label">Documents indexed</span><span class="au-stat__value">48,210</span><span class="au-stat__note">across 6 collections</span></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="list-rows" data-title="List rows">
+    <div class="sg-block__head"><span class="sg-block__num">07</span><h2 class="sg-block__title">List rows</h2></div>
+    <p class="sg-block__desc">Hairline-separated rows with a 14/600 title, a 13px description in <code>--au-fg-3</code> and a <code>→</code> that nudges 3px on hover. The whole row is the link. Used for navigation lists, pickers and empty-state suggestions.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="List rows">
+        <div class="sg-demo__stage">
+          <div class="au-list">
+            <a class="au-list-row" href="#/layout"><span class="au-list-row__lead">01</span><span class="au-list-row__main"><span class="au-list-row__title">Order status agent</span><span class="au-list-row__desc">Answers where-is-my-order questions and escalates exceptions.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--succeeded au-badge--sm">Published</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            <a class="au-list-row" href="#/layout"><span class="au-list-row__lead">02</span><span class="au-list-row__main"><span class="au-list-row__title">Returns triage</span><span class="au-list-row__desc">Classifies return requests and drafts the reply for approval.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--waiting au-badge--sm">Draft</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+            <a class="au-list-row" href="#/layout" aria-selected="true"><span class="au-list-row__lead">03</span><span class="au-list-row__main"><span class="au-list-row__title">Warranty lookup</span><span class="au-list-row__desc">Selected row: surface step plus a 2px inverse bar.</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="key-value" data-title="Key-value list">
+    <div class="sg-block__head"><span class="sg-block__num">08</span><h2 class="sg-block__title">Key-value list</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Definition list">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <dl class="au-kv">
+            <div><dt>Run id</dt><dd class="au-mono">run_4821</dd></div>
+            <div><dt>Agent</dt><dd>Order status agent</dd></div>
+            <div><dt>Started</dt><dd class="au-num">2026-12-01 09:41:07</dd></div>
+            <div><dt>Duration</dt><dd class="au-num">1.82 s</dd></div>
+            <div><dt>Endpoint</dt><dd class="au-wrap au-mono">https://api.northwind.example/v1/orders/lookup</dd></div>
+          </dl>
+          <dl class="au-kv au-kv--stacked">
+            <div><dt>Model</dt><dd>northwind-small</dd></div>
+            <div><dt>Temperature</dt><dd class="au-num">0.2</dd></div>
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="hero" data-title="Hero and figure">
+    <div class="sg-block__head"><span class="sg-block__num">09</span><h2 class="sg-block__title">Hero and figure</h2></div>
+    <p class="sg-block__desc">The halftone is a generated dither field (value noise through an ordered Bayer matrix, cells of 6 to 10px) in the current theme's colours. It replaces illustrations and photographs. Variants: <code>field</code>, <code>orb</code>, <code>rings</code>.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Halftone variants">
+        <div class="sg-demo__stage sg-demo__stage--grid">
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="field" data-cell="8" data-seed="3"></canvas></div><figcaption class="au-figcaption">Fig. 6. Field, cell 8</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="orb" data-cell="6" data-seed="9"></canvas></div><figcaption class="au-figcaption">Fig. 7. Orb, cell 6</figcaption></figure>
+          <figure class="au-figure"><div class="au-halftone-box" style="block-size:200px"><canvas data-au-halftone data-variant="rings" data-cell="10" data-seed="2"></canvas></div><figcaption class="au-figcaption">Fig. 8. Rings, cell 10</figcaption></figure>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

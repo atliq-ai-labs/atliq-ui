@@ -1,0 +1,228 @@
+/* Status badges, tags, chips, kbd, avatar. Status is always text plus a glyph, never colour. */
+.au-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--au-line-strong);
+  background: transparent;
+  color: var(--au-fg);
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-label);
+  font-weight: 400;
+  letter-spacing: var(--au-ls-label);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.au-badge::before {
+  content: "";
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.au-badge--neutral::before,
+.au-badge--plain::before { content: none; }
+
+/* RUNNING: filled dot, pulsing slowly. */
+.au-badge--running::before {
+  animation: au-pulse 2.2s ease-in-out infinite;
+}
+@keyframes au-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.8); }
+}
+/* QUEUED: empty ring. */
+.au-badge--queued::before,
+.au-badge--pending::before {
+  background: transparent;
+  border: 1.5px solid currentColor;
+}
+/* WAITING: half dot. */
+.au-badge--waiting::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  border: 1.5px solid currentColor;
+}
+/* SUCCEEDED: inverse with a check. */
+.au-badge--succeeded,
+.au-badge--ok {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-badge--succeeded::before,
+.au-badge--ok::before {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 0;
+  clip-path: var(--au-g-check);
+}
+/* FAILED: inverse with a diagonal hatch pattern and a cross. */
+.au-badge--failed,
+.au-badge--error {
+  background-color: var(--au-inverse-bg);
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--au-hatch-inverse) 3px 4px);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-badge--failed::before,
+.au-badge--error::before {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 0;
+  clip-path: var(--au-g-cross);
+}
+/* CANCELLED: dashed border, a dash. */
+.au-badge--cancelled,
+.au-badge--skipped {
+  border-style: dashed;
+  border-color: var(--au-control);
+  color: var(--au-fg-2);
+}
+.au-badge--cancelled::before,
+.au-badge--skipped::before {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 0;
+  clip-path: var(--au-g-minus);
+}
+/* Generic solid label (no status meaning). */
+.au-badge--solid {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-badge--sm {
+  min-block-size: 18px;
+  padding: 0 6px;
+  font-size: 10px;
+  gap: 5px;
+}
+.au-badge--sm::before { inline-size: 6px; block-size: 6px; }
+
+/* Tags and chips. */
+.au-tag,
+.au-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--au-line-strong);
+  background: transparent;
+  color: var(--au-fg-2);
+  font-family: var(--au-font-mono);
+  font-size: var(--au-fs-mono);
+  line-height: 1;
+  white-space: nowrap;
+  max-inline-size: 100%;
+}
+.au-chip {
+  cursor: pointer;
+  min-block-size: var(--au-control-h-sm);
+  padding-inline: 12px;
+  transition: background var(--au-dur) var(--au-ease), color var(--au-dur) var(--au-ease),
+    border-color var(--au-dur) var(--au-ease);
+}
+.au-chip:hover {
+  border-color: var(--au-fg);
+  color: var(--au-fg);
+}
+.au-chip[aria-pressed="true"],
+.au-chip.is-active {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-inline: 0 -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--au-fg-3);
+  cursor: pointer;
+}
+.au-tag__remove::before {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  background: currentColor;
+  clip-path: var(--au-g-cross);
+}
+.au-tag__remove:hover { color: var(--au-fg); }
+.au-tag--solid {
+  background: var(--au-surface-2);
+  border-color: transparent;
+  color: var(--au-fg);
+}
+.au-taglist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Keyboard key. */
+.au-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  block-size: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--au-line-strong);
+  border-block-end-width: 2px;
+  background: transparent;
+  color: var(--au-fg-2);
+  font-family: var(--au-font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.au-kbd-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Avatar: circle with mono initials. */
+.au-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--au-line-strong);
+  border-radius: 50%;
+  background: var(--au-surface-2);
+  color: var(--au-fg);
+  font-family: var(--au-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.au-avatar--sm { inline-size: 24px; block-size: 24px; font-size: 9.5px; }
+.au-avatar--lg { inline-size: 40px; block-size: 40px; font-size: 13px; }
+.au-avatar--inverse {
+  background: var(--au-inverse-bg);
+  color: var(--au-inverse-fg);
+  border-color: var(--au-inverse-bg);
+}
+.au-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1); }
+button.au-avatar { padding: 0; cursor: pointer; }
+button.au-avatar:hover { border-color: var(--au-fg); }
+.au-avatar-group { display: inline-flex; }
+.au-avatar-group > .au-avatar { border-color: var(--au-bg); }
+.au-avatar-group > .au-avatar + .au-avatar { margin-inline-start: -6px; }

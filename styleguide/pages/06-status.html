@@ -1,0 +1,60 @@
+<section class="sg-page" data-page="status" data-title="Status and tags" data-num="06" data-lead="Badges, tags, chips, avatars">
+  <header class="sg-page__head">
+    <span class="sg-page__eyebrow">06 &mdash; Components</span>
+    <h1 class="sg-page__title">Status and tags</h1>
+    <p class="sg-page__lead">Status is always text plus a glyph, never colour. The same vocabulary covers jobs, builds, approvals and documents.</p>
+  </header>
+
+  <div class="sg-block" id="badges" data-title="Status badges">
+    <div class="sg-block__head"><span class="sg-block__num">01</span><h2 class="sg-block__title">Status badges</h2></div>
+    <p class="sg-block__desc">Mono caps 11px in a 1px box. A filled dot that pulses slowly, an empty ring, a half dot, an inverse block with a check, an inverse block with a diagonal hatch and a cross, and a dashed box with a dash.</p>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="The six states">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-badge au-badge--running">Running</span>
+          <span class="au-badge au-badge--queued">Queued</span>
+          <span class="au-badge au-badge--waiting">Waiting</span>
+          <span class="au-badge au-badge--succeeded">Succeeded</span>
+          <span class="au-badge au-badge--failed">Failed</span>
+          <span class="au-badge au-badge--cancelled">Cancelled</span>
+        </div>
+      </figure>
+      <figure class="sg-demo" data-title="Small, neutral and solid">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <span class="au-badge au-badge--sm au-badge--running">Running</span>
+          <span class="au-badge au-badge--sm au-badge--failed">Failed</span>
+          <span class="au-badge au-badge--neutral">Draft</span>
+          <span class="au-badge au-badge--solid">New</span>
+          <span class="au-badge au-badge--sm au-badge--queued">Indexing 62%</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="tags" data-title="Tags and chips">
+    <div class="sg-block__head"><span class="sg-block__num">02</span><h2 class="sg-block__title">Tags and chips</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Tags, removable tags and filter chips">
+        <div class="sg-demo__stage sg-demo__stage--col">
+          <div class="au-taglist"><span class="au-tag">orders</span><span class="au-tag">returns</span><span class="au-tag au-tag--solid">eu-west</span>
+            <span class="au-tag">pdf<button type="button" class="au-tag__remove" aria-label="Remove pdf"></button></span>
+            <span class="au-tag">policy<button type="button" class="au-tag__remove" aria-label="Remove policy"></button></span></div>
+          <div class="au-taglist" role="group" aria-label="Filters"><button type="button" class="au-chip" aria-pressed="true">All</button><button type="button" class="au-chip" aria-pressed="false">Mine</button><button type="button" class="au-chip" aria-pressed="false">Needs approval</button></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sg-block" id="kbd" data-title="Kbd and avatar">
+    <div class="sg-block__head"><span class="sg-block__num">03</span><h2 class="sg-block__title">Kbd and avatar</h2></div>
+    <div class="sg-demos">
+      <figure class="sg-demo" data-title="Keys and avatars">
+        <div class="sg-demo__stage sg-demo__stage--row">
+          <kbd class="au-kbd">Esc</kbd><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span><kbd class="au-kbd">/</kbd><kbd class="au-kbd">?</kbd>
+          <span class="au-avatar au-avatar--sm">AK</span><span class="au-avatar">NW</span><span class="au-avatar au-avatar--lg">SJ</span><span class="au-avatar au-avatar--inverse">MT</span>
+          <span class="au-avatar-group"><span class="au-avatar">AK</span><span class="au-avatar">NW</span><span class="au-avatar au-avatar--inverse">+3</span></span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

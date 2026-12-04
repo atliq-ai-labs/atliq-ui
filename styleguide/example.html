@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order status agent | Atliq AgentBuilder (example screen)</title>
+  <meta name="description" content="A full product screen composed only from Atliq UI classes.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <script src="../dist/css/theme.js"></script>
+  <link rel="stylesheet" href="../dist/css/atliq-ui.css">
+</head>
+<body class="au-body">
+  <a class="au-skip" href="#main">Skip to content</a>
+  <div class="au-shell">
+    <header class="au-topbar">
+      <div class="au-topbar__inner">
+        <a class="au-topbar__brand" href="#" aria-label="Atliq AI AgentBuilder, home">
+          <span class="au-mark" aria-hidden="true"></span>
+          <span class="au-topbar__wordmark">Atliq AI</span>
+          <span class="au-topbar__product">AgentBuilder</span>
+        </a>
+        <nav class="au-topbar__nav" aria-label="Primary">
+          <a class="au-topbar__link" href="#" aria-current="page"><span>Agents</span></a>
+          <a class="au-topbar__link" href="#"><span>Runs</span></a>
+          <a class="au-topbar__link" href="#"><span>Approvals</span></a>
+          <a class="au-topbar__link" href="#"><span>Tools</span></a>
+          <a class="au-topbar__link" href="#"><span>Projects</span></a>
+        </nav>
+        <div class="au-topbar__actions">
+          <button type="button" class="au-topbar__cmd" data-sg-open-palette aria-label="Open command palette"><span class="au-hide-sm">Search</span><kbd class="au-kbd">Ctrl K</kbd></button>
+          <button type="button" class="au-theme-dot" data-au-theme-toggle aria-label="Switch theme"></button>
+          <span class="au-dropdown">
+            <button type="button" class="au-avatar" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">NW</button>
+            <div class="au-menu au-menu--end" role="menu" aria-label="Account" hidden>
+              <div class="au-menu__heading" role="presentation">Northwind Outfitters</div>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Workspace settings</span></button>
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">API keys</span></button>
+              <hr class="au-menu__sep" role="separator">
+              <button type="button" class="au-menu__item" role="menuitem"><span class="au-menu__label">Sign out</span></button>
+            </div>
+          </span>
+        </div>
+      </div>
+    </header>
+    <div class="au-sidelabel" aria-hidden="true">Atliq AI &middot; AgentBuilder</div>
+
+    <main id="main" class="au-main" tabindex="-1">
+      <div class="au-container au-page">
+        <div class="au-page-header" style="padding-bottom:24px">
+          <div class="au-page-header__main">
+            <nav class="au-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Agents</a></li><li><a href="#">Order status agent</a></li><li><a href="#" aria-current="page">Runs</a></li></ol></nav>
+            <span class="au-page-header__eyebrow">02 &mdash; Runs</span>
+            <h1 class="au-page-header__title">Order status agent<span class="au-page-header__title-2">and its last seven days.</span></h1>
+            <p class="au-page-header__desc">Answers where-is-my-order questions, looks the order up and hands exceptions to a person for approval.</p>
+          </div>
+          <div class="au-page-header__actions">
+            <span class="au-dropdown">
+              <button type="button" class="au-btn au-btn--secondary" aria-haspopup="menu" aria-expanded="false">Export<span class="au-ic au-ic--chevron-down" aria-hidden="true"></span></button>
+              <div class="au-menu au-menu--end" role="menu" aria-label="Export" hidden>
+                <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Exporting 128 runs as CSV."><span class="au-menu__label">Runs as CSV</span></button>
+                <button type="button" class="au-menu__item" role="menuitem" data-sg-toast="Agent project exported."><span class="au-menu__label">Agent as project</span></button>
+              </div>
+            </span>
+            <button type="button" class="au-btn au-btn--primary" data-sg-toast="Run queued: run_4822.">Run again</button>
+          </div>
+        </div>
+
+        <div class="au-banner" role="alert">
+          <div class="au-banner__body">
+            <span class="au-banner__title">3 runs are waiting for your approval</span>
+            <span class="au-banner__text">Refunds over 50.00 need a decision. The oldest has been waiting 2 hours.</span>
+            <div class="au-banner__actions"><a class="au-action" href="#">Review approvals</a><button type="button" class="au-action" data-sg-toast="Reminder sent to the approvers.">Remind approvers</button></div>
+          </div>
+        </div>
+
+        <section class="au-section" aria-labelledby="ex-s1" style="padding-top:40px">
+          <div class="au-stat-grid">
+            <div class="au-stat"><span class="au-stat__label">Runs, 7 days</span><span class="au-stat__value">1,284</span><span class="au-stat__note">183 per day</span></div>
+            <div class="au-stat"><span class="au-stat__label">Median latency</span><span class="au-stat__value">1.82<span class="au-stat__unit">s</span></span><span class="au-stat__note">p95 4.10 s</span></div>
+            <div class="au-stat"><span class="au-stat__label">Success rate</span><span class="au-stat__value">98.4<span class="au-stat__unit">%</span></span><span class="au-stat__note">20 failed</span></div>
+            <div class="au-stat"><span class="au-stat__label">Latest run</span><span class="au-stat__value au-stat__value--mono">run_4821</span><span class="au-stat__note">2 minutes ago</span></div>
+          </div>
+        </section>
+
+        <section class="au-section" aria-labelledby="ex-s2">
+          <div class="au-section__head"><span class="au-section__num">01</span><h2 class="au-section__title" id="ex-s2">Pipeline</h2><span class="au-section__aside">run_4821</span></div>
+          <ol class="au-stepper" aria-label="Pipeline stages of run_4821">
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Trigger: received from the support widget."><span class="au-step__marker"></span><span class="au-step__num">01</span><span class="au-step__label">Trigger</span><span class="au-step__meta">0.0 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Plan: classified as an order-status request."><span class="au-step__marker"></span><span class="au-step__num">02</span><span class="au-step__label">Plan</span><span class="au-step__meta">0.4 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Retrieve: 3 passages from the shipping policy."><span class="au-step__marker"></span><span class="au-step__num">03</span><span class="au-step__label">Retrieve</span><span class="au-step__meta">0.3 s</span></button></li>
+            <li class="au-step is-done"><button type="button" class="au-step__btn" aria-pressed="true" data-detail="Tool call: lookup_order returned in 210 ms."><span class="au-step__marker"></span><span class="au-step__num">04</span><span class="au-step__label">Tool call</span><span class="au-step__meta">0.2 s</span></button></li>
+            <li class="au-step is-waiting"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Approve: refund of 42.00 is waiting for a decision."><span class="au-step__marker"></span><span class="au-step__num">05</span><span class="au-step__label">Approve</span><span class="au-step__meta">waiting</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Draft: not started."><span class="au-step__marker"></span><span class="au-step__num">06</span><span class="au-step__label">Draft</span><span class="au-step__meta">queued</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Review: not started."><span class="au-step__marker"></span><span class="au-step__num">07</span><span class="au-step__label">Review</span><span class="au-step__meta">queued</span></button></li>
+            <li class="au-step is-pending"><button type="button" class="au-step__btn" aria-pressed="false" data-detail="Send: not started."><span class="au-step__marker"></span><span class="au-step__num">08</span><span class="au-step__label">Send</span><span class="au-step__meta">queued</span></button></li>
+          </ol>
+          <p class="au-caption au-mt-3" data-sg-stage-detail aria-live="polite">Tool call: lookup_order returned in 210 ms.</p>
+        </section>
+
+        <section class="au-section" aria-labelledby="ex-s3">
+          <div class="au-section__head"><span class="au-section__num">02</span><h2 class="au-section__title" id="ex-s3">Runs</h2><span class="au-section__aside">128 in total</span></div>
+          <div class="au-split">
+            <div style="min-width:0">
+              <div class="au-tabs" role="tablist" aria-label="Run views">
+                <button class="au-tab" role="tab" id="ex-tab-all" aria-selected="true" aria-controls="ex-panel-all" tabindex="0">All<span class="au-tab__count">128</span></button>
+                <button class="au-tab" role="tab" id="ex-tab-wait" aria-selected="false" aria-controls="ex-panel-wait" tabindex="-1">Needs approval<span class="au-tab__count">3</span></button>
+                <button class="au-tab" role="tab" id="ex-tab-fail" aria-selected="false" aria-controls="ex-panel-fail" tabindex="-1">Failed<span class="au-tab__count">20</span></button>
+              </div>
+              <div class="au-toolbar">
+                <div class="au-search au-toolbar__grow"><label class="au-sr-only" for="ex-search">Search runs</label><input id="ex-search" type="search" class="au-input au-search__input" placeholder="Search by run id or input" data-sg-search><span class="au-search__hint"><kbd class="au-kbd">/</kbd></span><button type="button" class="au-search__clear" aria-label="Clear search"></button></div>
+                <div class="au-segmented au-segmented--sm" role="radiogroup" aria-label="Period">
+                  <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="1d">24 h</button>
+                  <button type="button" role="radio" aria-checked="true" tabindex="0" class="au-segmented__item" data-value="7d">7 days</button>
+                  <button type="button" role="radio" aria-checked="false" tabindex="-1" class="au-segmented__item" data-value="30d">30 days</button>
+                </div>
+              </div>
+              <div class="au-tabpanel" role="tabpanel" id="ex-panel-all" aria-labelledby="ex-tab-all" style="padding-top:0">
+                <div class="au-table-wrap au-table-wrap--scroll" style="--au-table-max-h:420px" data-sg-selectable>
+                  <table class="au-table au-table--stack">
+                    <caption class="au-sr-only">Runs of the order status agent</caption>
+                    <thead><tr>
+                      <th scope="col" aria-sort="none"><button type="button" class="au-table__sort">Run</button></th>
+                      <th scope="col">Input</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="au-num" aria-sort="descending"><button type="button" class="au-table__sort">Duration</button></th>
+                      <th scope="col" class="au-num" aria-sort="none"><button type="button" class="au-table__sort">Tokens</button></th>
+                      <th scope="col"><span class="au-sr-only">Actions</span></th>
+                    </tr></thead>
+                    <tbody>
+                      <tr aria-selected="true"><td class="au-mono" data-label="Run">run_4821</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Where is order NW-20931?</span></td><td data-label="Status"><span class="au-badge au-badge--waiting">Waiting</span></td><td class="au-num" data-label="Duration" data-value="9.4">9.4 s</td><td class="au-num" data-label="Tokens">4,812</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4820</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Change delivery address for NW-20918</span></td><td data-label="Status"><span class="au-badge au-badge--running">Running</span></td><td class="au-num" data-label="Duration" data-value="6.1">6.1 s</td><td class="au-num" data-label="Tokens">3,240</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4819</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Has NW-20877 shipped yet?</span></td><td data-label="Status"><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-label="Duration" data-value="1.8">1.8 s</td><td class="au-num" data-label="Tokens">1,206</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4818</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Refund for NW-20702, damaged boots</span></td><td data-label="Status"><span class="au-badge au-badge--failed">Failed</span></td><td class="au-num" data-label="Duration" data-value="0.9">0.9 s</td><td class="au-num" data-label="Tokens">388</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4817</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Cancel NW-20955</span></td><td data-label="Status"><span class="au-badge au-badge--cancelled">Cancelled</span></td><td class="au-num" data-label="Duration" data-value="2.4">2.4 s</td><td class="au-num" data-label="Tokens">902</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4816</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Track NW-20960</span></td><td data-label="Status"><span class="au-badge au-badge--queued">Queued</span></td><td class="au-num" data-label="Duration" data-value="0">&mdash;</td><td class="au-num" data-label="Tokens">0</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                      <tr><td class="au-mono" data-label="Run">run_4815</td><td data-label="Input"><span class="au-table__cell-title au-truncate" style="max-inline-size:240px">Warranty on the Fell jacket</span></td><td data-label="Status"><span class="au-badge au-badge--succeeded">Succeeded</span></td><td class="au-num" data-label="Duration" data-value="3.3">3.3 s</td><td class="au-num" data-label="Tokens">2,114</td><td data-label=""><div class="au-table__actions"><button type="button" class="au-btn au-btn--ghost au-btn--sm">Open</button></div></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="au-caption au-mt-2" data-sg-sort-status aria-live="polite">Sorted by Duration, descending</p>
+                <nav class="au-pagination au-mt-4" aria-label="Pagination">
+                  <span class="au-pagination__info">Showing 1 to 7 of 128</span>
+                  <button type="button" class="au-pagination__btn" aria-label="Previous page" disabled><span class="au-ic au-ic--arrow-left" aria-hidden="true"></span></button>
+                  <button type="button" class="au-pagination__btn" aria-label="Next page"><span class="au-ic au-ic--arrow" aria-hidden="true"></span></button>
+                </nav>
+              </div>
+              <div class="au-tabpanel" role="tabpanel" id="ex-panel-wait" aria-labelledby="ex-tab-wait" hidden style="padding-top:0">
+                <div class="au-list">
+                  <a class="au-list-row" href="#"><span class="au-list-row__lead">01</span><span class="au-list-row__main"><span class="au-list-row__title">run_4821 &middot; Refund 42.00</span><span class="au-list-row__desc">Where is order NW-20931? Waiting 2 h 04 min.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+                  <a class="au-list-row" href="#"><span class="au-list-row__lead">02</span><span class="au-list-row__main"><span class="au-list-row__title">run_4797 &middot; Refund 118.00</span><span class="au-list-row__desc">Damaged parcel, photo attached. Waiting 1 h 12 min.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+                  <a class="au-list-row" href="#"><span class="au-list-row__lead">03</span><span class="au-list-row__main"><span class="au-list-row__title">run_4790 &middot; Refund 64.50</span><span class="au-list-row__desc">Wrong size. Waiting 48 min.</span></span><span class="au-list-row__meta"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></span><span class="au-list-row__arrow" aria-hidden="true"></span></a>
+                </div>
+              </div>
+              <div class="au-tabpanel" role="tabpanel" id="ex-panel-fail" aria-labelledby="ex-tab-fail" hidden style="padding-top:0">
+                <div class="au-empty au-empty--compact"><div class="au-empty__body"><h3 class="au-empty__title" style="font-size:22px">20 failed runs this week</h3><p class="au-empty__desc">Most failures are tool timeouts from the email service. Retry them in one go, or open the first to see the trace.</p><div class="au-empty__actions"><button type="button" class="au-btn au-btn--primary au-btn--sm" data-sg-toast="Retrying 20 failed runs.">Retry all 20</button><button type="button" class="au-btn au-btn--secondary au-btn--sm">Open the first failure</button></div></div></div>
+              </div>
+            </div>
+
+            <aside class="au-stack" aria-label="Run details">
+              <section class="au-panel">
+                <div class="au-panel__caption"><span class="au-panel__fig">Fig. 2.</span><span class="au-panel__title">Run timeline</span><span class="au-panel__actions"><span class="au-badge au-badge--sm au-badge--waiting">Waiting</span></span></div>
+                <div class="au-panel__body">
+                  <ol class="au-timeline au-timeline--compact">
+                    <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07</span><span class="au-timeline__title">Run started</span></div></li>
+                    <li class="au-timeline__item au-timeline__item--succeeded"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:07</span><span class="au-timeline__title">lookup_order</span></div><p class="au-timeline__body">Returned in 210 ms.</p></li>
+                    <li class="au-timeline__item au-timeline__item--waiting"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">09:41:08</span><span class="au-timeline__title">Approval requested</span></div><p class="au-timeline__body">Refund of 42.00.</p></li>
+                    <li class="au-timeline__item au-timeline__item--queued"><span class="au-timeline__marker"></span><div class="au-timeline__head"><span class="au-timeline__time">pending</span><span class="au-timeline__title">Draft reply</span></div></li>
+                  </ol>
+                </div>
+                <div class="au-panel__footer"><button type="button" class="au-btn au-btn--secondary au-btn--sm" data-sg-toast="Approved. The run continues.">Approve</button><button type="button" class="au-btn au-btn--danger au-btn--sm" data-sg-open-clone="ex-modal">Cancel run</button></div>
+              </section>
+              <section class="au-panel">
+                <div class="au-panel__caption"><span class="au-panel__fig">Fig. 3.</span><span class="au-panel__title">Details</span></div>
+                <div class="au-panel__body" style="padding-block:0">
+                  <dl class="au-kv" style="border-top:0">
+                    <div><dt>Run id</dt><dd class="au-mono">run_4821</dd></div>
+                    <div><dt>Model</dt><dd>northwind-small</dd></div>
+                    <div><dt>Started</dt><dd class="au-num">2026-12-01 09:41:07</dd></div>
+                    <div><dt>Trigger</dt><dd class="au-wrap au-mono">https://shop.northwind.example/support/widget</dd></div>
+                  </dl>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="au-footer"><div class="au-container au-footer__inner"><span>Atliq AgentBuilder</span><span>Press <kbd class="au-kbd">?</kbd> for shortcuts, <span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span> to jump</span></div></footer>
+  </div>
+
+  <div class="au-modal" id="ex-modal" hidden>
+    <div class="au-modal__dialog au-modal__dialog--sm" role="alertdialog" aria-modal="true" aria-labelledby="ex-m-title" aria-describedby="ex-m-desc">
+      <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Cancel run</span><h2 class="au-modal__title" id="ex-m-title">Cancel run_4821?</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+      <div class="au-modal__body"><p id="ex-m-desc" class="au-text-sm">The run is waiting for approval of a 42.00 refund. Cancelling it stops the run and notifies the customer service queue. It cannot be resumed.</p>
+        <div class="au-field au-mt-4"><label class="au-field__label" for="ex-m-confirm">Type run_4821 to confirm</label><input id="ex-m-confirm" class="au-input au-input--mono" autocomplete="off" data-sg-confirm-name="run_4821"></div></div>
+      <div class="au-modal__footer"><button type="button" class="au-btn au-btn--ghost" data-sg-close>Keep running</button><button type="button" class="au-btn au-btn--danger" data-sg-confirm-button disabled data-sg-toast="Run cancelled." data-sg-close>Cancel run</button></div>
+    </div>
+  </div>
+  <div class="au-modal" id="sg-shortcuts" data-sg-live hidden>
+    <div class="au-modal__dialog au-modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="sg-sc-title">
+      <div class="au-modal__header"><div class="au-modal__titles"><span class="au-modal__eyebrow">Keyboard</span><h2 class="au-modal__title" id="sg-sc-title">Shortcuts</h2></div><button type="button" class="au-btn au-btn--ghost au-btn--icon au-btn--sm au-modal__close" aria-label="Close" data-sg-close><span class="au-ic au-ic--cross" aria-hidden="true"></span></button></div>
+      <div class="au-modal__body">
+        <div class="au-shortcuts__row"><span>Command palette</span><span class="au-kbd-seq"><kbd class="au-kbd">Ctrl</kbd><kbd class="au-kbd">K</kbd></span></div>
+        <div class="au-shortcuts__row"><span>Focus search</span><kbd class="au-kbd">/</kbd></div>
+        <div class="au-shortcuts__row"><span>Show this sheet</span><kbd class="au-kbd">?</kbd></div>
+        <div class="au-shortcuts__row"><span>Close overlay</span><kbd class="au-kbd">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+  <div id="sg-toasts" class="au-toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <script src="sg-behaviors.js"></script>
+  <script>
+    (function () {
+      var go = function (msg) { return function () { SgBehaviors.toast(msg); }; };
+      SgBehaviors.setPaletteItems([
+        { group: "Go to", title: "Agents", hint: "All agents", run: go("Navigated to Agents (example).") },
+        { group: "Go to", title: "Runs", hint: "Every run, newest first", run: go("Navigated to Runs (example).") },
+        { group: "Go to", title: "Approvals", hint: "3 waiting", run: go("Navigated to Approvals (example).") },
+        { group: "Go to", title: "Tools", hint: "Reusable tools", run: go("Navigated to Tools (example).") },
+        { group: "Actions", title: "Run again", hint: "Order status agent", key: "R", run: go("Run queued: run_4822.") },
+        { group: "Actions", title: "Toggle theme", hint: "Dark and light", key: "T", run: function () { window.AtliqTheme.toggle(); } },
+        { group: "Actions", title: "Back to the style guide", hint: "All components", run: function () { location.href = "index.html"; } }
+      ]);
+      document.addEventListener("keydown", function (e) {
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "t" || e.key === "T") window.AtliqTheme.toggle();
+      });
+    })();
+  </script>
+</body>
+</html>
